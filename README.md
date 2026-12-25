@@ -37,3 +37,7 @@ src/app/
 - Ionic の見た目は、全端末で `md` に固定する（`app.config.ts`）。配色は `md` に合わせてあり、iOS 風の部品では選択中のタブの文字が消える。
 - 画面の案内は `Scroller` に任せる。相手の要素には `data-anchor="名前"` を付ける。
 - URLは `#stage1` の形。アーティファクトで通るのがこの形だけなので、`FragmentLocation` で合わせている。
+
+## ライセンス
+
+[MIT](LICENSE)
