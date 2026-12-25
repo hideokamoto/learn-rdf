@@ -1,0 +1,22 @@
+@layer components {
+  :host {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    align-items: center;
+  }
+
+  .predicate {
+    color: var(--app-verb);
+    font-size: var(--text-s);
+    font-weight: 700;
+  }
+
+  .predicate::before {
+    content: '—' / '';
+  }
+
+  .predicate::after {
+    content: '→' / '';
+  }
+}

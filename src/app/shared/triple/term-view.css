@@ -1,0 +1,58 @@
+@layer components {
+  :host {
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  span {
+    --ink: var(--ion-color-secondary);
+    --soft: var(--app-noun-soft);
+
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    border: var(--line) solid var(--ink);
+    border-radius: var(--radius-pill);
+    background: var(--soft);
+    color: var(--ink);
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .cat {
+    --ink: var(--ion-color-primary);
+    --soft: var(--app-primary-soft);
+  }
+
+  .person {
+    --ink: var(--ion-color-tertiary);
+    --soft: var(--app-name-soft);
+  }
+
+  .place {
+    --ink: var(--ion-color-success);
+    --soft: var(--app-success-soft);
+  }
+
+  .literal,
+  .blank,
+  .unknown {
+    --ink: var(--app-muted);
+    --soft: var(--app-inset);
+  }
+
+  .literal {
+    border-style: dashed;
+    border-radius: var(--radius-s);
+    color: var(--ion-text-color);
+  }
+
+  .blank,
+  .unknown {
+    border-style: dashed;
+  }
+
+  .lit {
+    outline: calc(var(--line) * 2) solid var(--ion-color-warning);
+  }
+}

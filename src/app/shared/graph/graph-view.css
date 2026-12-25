@@ -1,0 +1,88 @@
+@layer components {
+  :host {
+    /* 図の中の単位。画面幅に合わせて図ごと伸び縮みする */
+    --node-text: 24px;
+    --edge-text: 22px;
+    --badge-text: 19px;
+    --stroke: 2.5px;
+    --dash: 9px 7px;
+
+    display: block;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  text {
+    font-size: var(--node-text);
+    font-weight: 700;
+    text-anchor: middle;
+    fill: var(--ion-text-color);
+  }
+
+  .node {
+    --shape-line: var(--ion-color-secondary);
+    --shape-fill: var(--app-noun-soft);
+  }
+
+  .node.value {
+    --shape-line: var(--ion-color-tertiary);
+    --shape-fill: var(--app-name-soft);
+  }
+
+  .node.lit {
+    --shape-line: var(--ion-color-success);
+    --shape-fill: var(--app-success-soft);
+  }
+
+  ellipse,
+  rect {
+    fill: var(--shape-fill);
+    stroke: var(--shape-line);
+    stroke-width: var(--stroke);
+  }
+
+  .edge {
+    --ink: var(--app-verb);
+  }
+
+  .edge.lit {
+    --ink: var(--ion-color-success);
+  }
+
+  .edge.derived {
+    --ink: var(--ion-color-tertiary);
+  }
+
+  .edge text {
+    font-size: var(--edge-text);
+    font-weight: 900;
+    fill: var(--ink);
+  }
+
+  .line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: var(--stroke);
+  }
+
+  .derived .line {
+    stroke-dasharray: var(--dash);
+  }
+
+  .head {
+    fill: var(--ink);
+  }
+
+  .dim {
+    opacity: 0.45;
+  }
+
+  .node .badge {
+    font-size: var(--badge-text);
+    fill: var(--ion-color-tertiary);
+  }
+}

@@ -1,0 +1,56 @@
+@layer components {
+  :host {
+    /* 2匹を見分けるための絵の色。明暗どちらでもそのまま使う */
+    --ear-a: #e8a04c;
+    --ear-b: #5b4a3a;
+    --head: #f6ead9;
+    --patch: #e8a04c;
+    --ink: #26313a;
+    --line-mouth: 2px;
+    --size: 64px;
+
+    display: block;
+    width: var(--size);
+    margin-inline: auto;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .neighbor {
+    --ear-a: #8a8f96;
+    --ear-b: #e8a04c;
+    --head: #eceff1;
+    --patch: #8a8f96;
+  }
+
+  .ear-a {
+    fill: var(--ear-a);
+  }
+
+  .ear-b {
+    fill: var(--ear-b);
+  }
+
+  .head {
+    fill: var(--head);
+  }
+
+  .patch {
+    fill: var(--patch);
+  }
+
+  .eye {
+    fill: var(--ink);
+  }
+
+  .mouth {
+    fill: none;
+    stroke: var(--ink);
+    stroke-linecap: round;
+    stroke-width: var(--line-mouth);
+  }
+}

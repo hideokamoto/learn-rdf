@@ -1,0 +1,20 @@
+@layer components {
+  :host {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .kicker {
+    color: var(--ion-color-primary);
+    font-size: var(--text-xs);
+    font-weight: 900;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  .lead {
+    color: var(--app-muted);
+  }
+}

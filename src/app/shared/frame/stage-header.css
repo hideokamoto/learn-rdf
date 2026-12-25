@@ -1,0 +1,20 @@
+@layer components {
+  :host {
+    --label-size: var(--text-s);
+
+    display: block;
+    z-index: 10;
+  }
+
+  ion-segment-button {
+    --color: var(--ion-text-color);
+    --color-checked: var(--ion-color-primary);
+    --indicator-color: var(--ion-color-primary);
+
+    min-width: 0;
+    font-size: var(--label-size);
+    font-weight: 700;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+}

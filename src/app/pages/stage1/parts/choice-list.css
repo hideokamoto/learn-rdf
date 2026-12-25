@@ -1,0 +1,40 @@
+@layer components {
+  :host {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .premise {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pcard {
+    padding: var(--space-3) var(--space-4);
+    border: var(--line) solid var(--ion-border-color);
+    border-radius: var(--radius-m);
+    background: var(--app-inset);
+    font-weight: 900;
+  }
+
+  .plus {
+    color: var(--app-muted);
+    font-size: var(--text-l);
+    font-weight: 900;
+  }
+
+  .rule {
+    color: var(--app-muted);
+    font-size: var(--text-s);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .choices {
+    display: grid;
+    gap: var(--space-2);
+  }
+}

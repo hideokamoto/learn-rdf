@@ -1,0 +1,43 @@
+@layer components {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding: var(--space-6) var(--space-4);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    line-height: 1.3;
+  }
+
+  .lead {
+    font-size: var(--text-l);
+  }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    color: var(--app-muted);
+    font-size: var(--text-s);
+    font-weight: 700;
+  }
+
+  .flow span + span::before {
+    margin-inline-end: var(--space-2);
+    color: var(--ion-color-primary);
+    content: '→';
+  }
+
+  .note {
+    color: var(--app-muted);
+    font-size: var(--text-s);
+  }
+
+  app-reset-button {
+    justify-self: center;
+  }
+}
