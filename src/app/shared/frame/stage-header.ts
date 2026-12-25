@@ -21,12 +21,17 @@ type ViewKey = StageKey | 'home';
   template: `
     <ion-header>
       <ion-toolbar>
-        <ion-segment scrollable aria-label="ステージ選択" [value]="current()">
-          <ion-segment-button value="home" (click)="open('/')">
+        <ion-segment
+          scrollable
+          aria-label="ステージ選択"
+          [value]="current()"
+          (ionChange)="open($event.detail.value)"
+        >
+          <ion-segment-button value="home">
             <ion-label>ホーム</ion-label>
           </ion-segment-button>
           @for (stage of stages; track stage.key) {
-            <ion-segment-button [value]="stage.key" (click)="open(stage.path)">
+            <ion-segment-button [value]="stage.key">
               <ion-label>
                 {{ stage.name }}
                 @if (progress.isDone(stage.key)) {
@@ -47,7 +52,9 @@ export class StageHeader {
   readonly nav = inject(NavController);
   readonly stages = STAGES;
 
-  open(path: string): void {
+  /** 選択の変化で移る。click はキーボードの Enter では起きない */
+  open(key: unknown): void {
+    const path = STAGES.find((stage) => stage.key === key)?.path ?? '/';
     void this.nav.navigateRoot(path, { animated: false });
   }
 }

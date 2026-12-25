@@ -105,9 +105,9 @@ it.each(BROKEN)('壊れた保存データ %o は %i 問クリアとして読む'
   expect(resume(saved).cleared).toBe(cleared);
 });
 
-it('保存するのは、クリア数・ミス・ヒントの3つだけ', () => {
+it('保存するのは、クリア数・ミス・ヒントの数と印だけ', () => {
   const state = resume({ cleared: 3, misses: 4, hintsUsed: 5, 余計: true });
-  expect(checkpoint(state)).toEqual({ cleared: 3, misses: 4, hintsUsed: 5 });
+  expect(checkpoint(state)).toEqual({ cleared: 3, misses: 4, hintsUsed: 5, hinted: false });
 });
 
 it('ヒントは同じ問題で何度見ても1回だけ数える', () => {
@@ -136,4 +136,16 @@ it('6問目に正解しても、結果を見るまでは完了にならない', 
 it('クリア済みの保存データからは、結果の画面で始まる', () => {
   expect(isDone(resume({ cleared: 6, misses: 5, hintsUsed: 1 }))).toBe(true);
   expect(questionOf(at(6))).toBeUndefined();
+});
+
+it('ヒントを見てから開き直しても、同じ問題では数え直さない', () => {
+  const reopened = resume(checkpoint(hint(fresh())));
+  expect(hint(reopened).hintsUsed).toBe(1);
+});
+
+it('正解した直後に開き直すと、次の問題のヒントは数える', () => {
+  const solved = submit(fill(hint(fresh()), ['ねずみ', '食べる', 'ケーキ']));
+  const { cleared, hintsUsed } = hint(resume(checkpoint(solved)));
+  expect(cleared).toBe(1);
+  expect(hintsUsed).toBe(2);
 });

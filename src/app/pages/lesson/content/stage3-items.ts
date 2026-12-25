@@ -1,4 +1,3 @@
-// 旧版の STAGES / FINAL から lesson-gen/gen.mjs が作った。手で直さない
 import type { LessonItem } from './lesson-item';
 import { BLANK_NODE } from './stage3/blank-node';
 import { LANGUAGE_TAG } from './stage3/language-tag';

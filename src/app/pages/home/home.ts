@@ -28,7 +28,7 @@ import { StageCard } from './stage-card';
         }
         <p class="note">
           どこからでも始められますが、順番に進めるのがおすすめです。
-          @if (progress.storage.available) {
+          @if (progress.storage.available()) {
             進み具合はこのブラウザに保存されます。途中で閉じても、続きから始められます。
           } @else {
             このブラウザでは保存が使えないため、進み具合はページを開いている間だけ残ります。

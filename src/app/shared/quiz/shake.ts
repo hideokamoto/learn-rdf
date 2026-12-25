@@ -1,6 +1,6 @@
 import { Directive, effect, ElementRef, inject, input } from '@angular/core';
+import { prefersReducedMotion } from '../../core/browser/motion';
 
-const REDUCED = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 const FRAMES = [
   { translate: '0' },
   { translate: '-5px' },
@@ -16,7 +16,7 @@ export class Shake {
 
   constructor() {
     effect(() => {
-      if (this.appShake() > 0 && !REDUCED) {
+      if (this.appShake() > 0 && !prefersReducedMotion()) {
         this.host.nativeElement.animate(FRAMES, { duration: 280 });
       }
     });

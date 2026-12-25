@@ -45,11 +45,8 @@ const MARKS: Readonly<Record<MarkStage, MarkRow>> = {
 
 /** 保存されているのは何問目と的中数だけ。問題の途中は復元しない */
 export function resume(saved: Checkpoint): Stage2State {
-  return {
-    q: clampInt(saved['q'], 1, LAST),
-    hits: clampInt(saved['hits'], 0, QUESTIONS.length),
-    attempt: FRESH,
-  };
+  const q = clampInt(saved['q'], 1, LAST);
+  return { q, hits: clampInt(saved['hits'], 0, q - 1), attempt: FRESH };
 }
 
 export function checkpoint({ q, hits }: Stage2State): Checkpoint {

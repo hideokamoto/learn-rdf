@@ -61,12 +61,13 @@ export function resume(saved: Checkpoint): Stage1State {
   const cleared = clampInt(saved['cleared'], 0, SIZE);
   const misses = clampInt(saved['misses'], 0, COUNT_MAX);
   const hintsUsed = clampInt(saved['hintsUsed'], 0, COUNT_MAX);
-  return { ...start(cleared), misses, hintsUsed };
+  return { ...start(cleared), misses, hintsUsed, hinted: saved['hinted'] === true };
 }
 
+/** 正解した直後は cleared が次の問題を指すので、ヒントの印は持ち越さない */
 export function checkpoint(state: Stage1State): Checkpoint {
-  const { cleared, misses, hintsUsed } = state;
-  return { cleared, misses, hintsUsed };
+  const { cleared, misses, hintsUsed, hinted, solved } = state;
+  return { cleared, misses, hintsUsed, hinted: hinted && !solved };
 }
 
 /** 全問クリアして、結果の画面にいる */

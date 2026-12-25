@@ -1,4 +1,3 @@
-// 旧版の STAGES / FINAL から lesson-gen/gen.mjs が作った。手で直さない
 import type { LessonItem } from './lesson-item';
 import { SUBCLASS } from './stage4/subclass';
 import { DOMAIN_RANGE } from './stage4/domain-range';

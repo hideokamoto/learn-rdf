@@ -1,4 +1,3 @@
-// 旧版の STAGES / FINAL から lesson-gen/gen.mjs が作った。手で直さない
 import { DATA_LABELS, TTL_LABEL, type LessonItem } from '../lesson-item';
 
 export const TRANSITIVE: LessonItem = {

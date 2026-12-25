@@ -1,4 +1,3 @@
-// 旧版の STAGES / FINAL から lesson-gen/gen.mjs が作った。手で直さない
 import { DATA_LABELS, TTL_LABEL, type LessonItem } from '../lesson-item';
 
 export const BLANK_NODE: LessonItem = {
@@ -127,7 +126,7 @@ export const BLANK_NODE: LessonItem = {
         triple: {
           subject: { label: 'ミケ', kind: 'thing' },
           predicate: '飼い主',
-          object: { label: '_:b1（名札なしの点）', kind: 'thing' },
+          object: { label: '_:b1（名札なしの点）', kind: 'blank' },
         },
         kind: 'added',
       },
@@ -151,7 +150,7 @@ export const BLANK_NODE: LessonItem = {
         triple: {
           subject: { label: 'ミケ', kind: 'thing' },
           predicate: '飼い主',
-          object: { label: '_:b2（名札なしの点）', kind: 'thing' },
+          object: { label: '_:b2（名札なしの点）', kind: 'blank' },
         },
         kind: 'added',
       },

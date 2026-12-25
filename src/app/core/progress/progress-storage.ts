@@ -1,4 +1,4 @@
-import { Service } from '@angular/core';
+import { Service, signal } from '@angular/core';
 
 /** 公開済みの版と同じキー。変えると、利用者の進み具合が消える */
 const KEY = 'rdf-tutorial:v1';
@@ -6,16 +6,19 @@ const KEY = 'rdf-tutorial:v1';
 /** localStorage の窓口。プライベートモードなどで使えない環境でも、教材は動かす */
 @Service()
 export class ProgressStorage {
-  readonly available = probe();
+  /** いま保存できているか。書き込むたびに、その結果へ合わせる */
+  readonly available = signal(probe());
 
   read(): string | null {
-    return this.available ? localStorage.getItem(KEY) : null;
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
   }
 
   write(text: string): void {
-    if (this.available) {
-      tryWrite(KEY, text);
-    }
+    this.available.set(tryWrite(KEY, text));
   }
 }
 

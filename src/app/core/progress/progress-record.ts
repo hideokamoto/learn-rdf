@@ -21,7 +21,7 @@ export function parseRecord(text: string | null): ProgressRecord {
 }
 
 export function clampInt(value: unknown, min: number, max: number): number {
-  const integer = Math.floor(Number(value));
+  const integer = Math.floor(typeof value === 'object' ? NaN : Number(value));
   return integer >= min ? Math.min(integer, max) : min;
 }
 

@@ -3,6 +3,7 @@
 RDFを知らない人が、操作しながら考え方を学ぶ教材。Angular 22、Ionic 9、[eslint-plugin-stoic-angular](https://github.com/lacolaco/stoic-angular) で作っている。
 
 ```bash
+npm ci          # 最初に1回。依存パッケージを入れる
 npm start       # 開発サーバー
 npm run lint    # stoic-angular を全ルール既定値で実行
 npm test        # 単体テスト

@@ -106,7 +106,7 @@ import { ProseView } from './prose-view';
               }
             }
             @if (act().order; as order) {
-              <app-chain class="trail" [chain]="walked()" />
+              <app-chain class="trail" data-anchor="latest" [chain]="walked()" />
               @if (empty()) {
                 <p class="phase-lead">{{ order.empty }}</p>
               }

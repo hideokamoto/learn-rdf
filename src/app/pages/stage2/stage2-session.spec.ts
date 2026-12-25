@@ -60,7 +60,7 @@ it.each([{}, { q: 'x', hits: null }, { q: -1, hits: 99 }, { q: 1e9, hits: 2.7 }]
     expect(q).toBeGreaterThanOrEqual(1);
     expect(q).toBeLessThanOrEqual(LAST);
     expect(hits).toBeGreaterThanOrEqual(0);
-    expect(hits).toBeLessThanOrEqual(QUESTIONS.length);
+    expect(hits).toBeLessThanOrEqual(q - 1);
   },
 );
 

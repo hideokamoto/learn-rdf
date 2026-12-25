@@ -31,6 +31,7 @@ it.each([
   [-1, 0],
   ['x', 0],
   [undefined, 0],
+  [{ toString: null }, 0],
 ])('%s は 0〜6 の整数 %s になる', (value, expected) => {
   expect(clampInt(value, 0, 6)).toBe(expected);
 });
