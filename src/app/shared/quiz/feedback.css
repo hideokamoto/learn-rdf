@@ -1,0 +1,34 @@
+@layer components {
+  :host {
+    display: block;
+  }
+
+  /* 空のあいだは、並びのすき間ごと消す */
+  :host:not(:has(.box)) {
+    display: contents;
+  }
+
+  .box {
+    --tone: var(--ion-color-warning);
+    --soft: var(--app-warning-soft);
+
+    padding: var(--space-3) var(--space-4);
+    border-inline-start: var(--space-1) solid var(--tone);
+    border-radius: var(--radius-s);
+    background: var(--soft);
+  }
+
+  .ok {
+    --tone: var(--ion-color-success);
+    --soft: var(--app-success-soft);
+  }
+
+  .ng {
+    --tone: var(--ion-color-danger);
+    --soft: var(--app-danger-soft);
+  }
+
+  strong {
+    color: var(--tone);
+  }
+}

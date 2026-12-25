@@ -1,0 +1,48 @@
+@layer components {
+  :host {
+    --locked-opacity: 1;
+
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) var(--space-2);
+    border: var(--line) solid var(--ion-border-color);
+    border-radius: var(--radius-m);
+    background: var(--app-inset);
+  }
+
+  .fixed {
+    --ink: var(--app-muted);
+    --soft: var(--ion-card-background);
+
+    padding: var(--space-1) var(--space-3);
+    border: var(--line) solid var(--ink);
+    border-radius: var(--radius-pill);
+    background: var(--soft);
+    color: var(--ink);
+    font-weight: 900;
+  }
+
+  .fixed.noun {
+    --ink: var(--ion-color-secondary);
+    --soft: var(--app-noun-soft);
+  }
+
+  .fixed.verb {
+    --ink: var(--app-verb);
+    --soft: var(--app-verb-soft);
+  }
+
+  .particle {
+    color: var(--app-muted);
+    font-size: var(--text-s);
+    font-weight: 700;
+  }
+}

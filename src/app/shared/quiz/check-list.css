@@ -1,0 +1,43 @@
+@layer components {
+  :host {
+    display: block;
+  }
+
+  ion-list {
+    --clear: transparent;
+
+    padding: 0;
+    background: var(--clear);
+  }
+
+  ion-item {
+    --background: transparent;
+    --border-color: var(--ion-border-color);
+    --padding-start: 0;
+    --inner-padding-end: 0;
+  }
+
+  .text {
+    padding-block: var(--space-2);
+  }
+
+  p {
+    color: var(--app-muted);
+  }
+
+  /* 説明が付いて2行になっても、✓は名前の行に揃える */
+  .check {
+    align-self: start;
+    margin-block: var(--space-2);
+    margin-inline-end: var(--space-3);
+    color: var(--ion-color-success);
+    font-weight: 900;
+  }
+
+  code {
+    display: block;
+    color: var(--ion-color-tertiary);
+    font-size: var(--text-s);
+    overflow-wrap: anywhere;
+  }
+}

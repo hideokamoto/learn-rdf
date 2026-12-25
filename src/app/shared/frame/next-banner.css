@@ -1,0 +1,18 @@
+@layer components {
+  ion-card {
+    --background: var(--app-primary-soft);
+
+    border-color: var(--ion-color-primary);
+  }
+
+  p {
+    font-size: var(--text-l);
+    font-weight: 900;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+}

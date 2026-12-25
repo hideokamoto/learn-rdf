@@ -1,0 +1,25 @@
+@layer components {
+  :host {
+    display: inline;
+  }
+
+  .strong {
+    color: var(--ion-text-color);
+    font-weight: 900;
+  }
+
+  .noun {
+    color: var(--ion-color-secondary);
+    font-weight: 900;
+  }
+
+  .verb {
+    color: var(--app-verb);
+    font-weight: 900;
+  }
+
+  .mark {
+    color: var(--ion-color-primary);
+    font-weight: 900;
+  }
+}

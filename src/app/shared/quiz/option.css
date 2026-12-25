@@ -1,0 +1,76 @@
+@layer components {
+  :host {
+    display: block;
+  }
+
+  ion-button {
+    --background: var(--ion-card-background);
+    --border-color: var(--ion-border-color);
+    --border-radius: var(--radius-m);
+    --border-width: var(--line);
+    --color: var(--ion-text-color);
+    --mark-color: var(--app-muted);
+    --padding-bottom: var(--space-3);
+    --padding-end: var(--space-4);
+    --padding-start: var(--space-4);
+    --padding-top: var(--space-3);
+    --mark-size: 1.4em;
+  }
+
+  /* 選んだ後も読み返すので、押せなくなっても薄くしない */
+  ion-button[disabled] {
+    opacity: 1;
+  }
+
+  .chosen {
+    --background: var(--app-primary-soft);
+    --border-color: var(--ion-color-primary);
+    --mark-color: var(--ion-color-primary);
+  }
+
+  .right,
+  .missed {
+    --background: var(--app-success-soft);
+    --border-color: var(--ion-color-success);
+    --mark-color: var(--ion-color-success);
+  }
+
+  .wrong {
+    --background: var(--app-danger-soft);
+    --border-color: var(--ion-color-danger);
+    --mark-color: var(--ion-color-danger);
+  }
+
+  .missed {
+    --border-style: dashed;
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: var(--mark-size) minmax(0, 1fr);
+    gap: var(--space-2);
+    align-items: center;
+    width: 100%;
+    line-height: 1.6;
+    text-align: start;
+  }
+
+  .mark {
+    display: grid;
+    place-items: center;
+    width: var(--mark-size);
+    height: var(--mark-size);
+    border: var(--line) solid var(--mark-color);
+    border-radius: 50%;
+    color: var(--mark-color);
+    font-size: var(--text-xs);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  /* 選んだだけの状態は、丸の中を塗る */
+  .chosen .mark {
+    padding: var(--space-1);
+    background: var(--mark-color) content-box;
+  }
+}

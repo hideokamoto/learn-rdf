@@ -1,0 +1,53 @@
+@layer components {
+  :host {
+    --bullet: 1.3em;
+
+    display: block;
+  }
+
+  ion-accordion-group {
+    border: var(--line) solid var(--ion-border-color);
+    border-radius: var(--radius-m);
+    background: var(--ion-card-background);
+    overflow: hidden;
+  }
+
+  ion-accordion {
+    --clear: transparent;
+
+    background: var(--clear);
+  }
+
+  ion-item {
+    --background: transparent;
+    --border-width: 0;
+    --min-height: var(--tap);
+  }
+
+  .summary {
+    padding-block: var(--space-2);
+    color: var(--ion-color-primary);
+    font-weight: 900;
+  }
+
+  .body {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-4) var(--space-4);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding-inline-start: var(--bullet);
+    font-size: var(--text-s);
+  }
+
+  code {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-s);
+    background: var(--app-inset);
+    font-size: var(--text-s);
+  }
+}

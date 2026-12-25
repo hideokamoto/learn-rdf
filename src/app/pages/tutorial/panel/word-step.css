@@ -1,0 +1,68 @@
+@layer components {
+  :host {
+    --slot-width: 86px;
+
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .slot {
+    --edge: var(--ion-border-color);
+    --fill: var(--app-inset);
+
+    flex: 1 1 var(--slot-width);
+    padding: var(--space-2);
+    border: var(--line) dashed var(--edge);
+    border-radius: var(--radius-m);
+    background: var(--fill);
+    text-align: center;
+  }
+
+  .slot.current {
+    --edge: var(--ion-color-primary);
+    --fill: var(--app-primary-soft);
+
+    border-style: solid;
+  }
+
+  .slot.filled {
+    border-style: solid;
+  }
+
+  .filled.noun {
+    --edge: var(--ion-color-secondary);
+    --fill: var(--app-noun-soft);
+  }
+
+  .filled.verb {
+    --edge: var(--app-verb);
+    --fill: var(--app-verb-soft);
+  }
+
+  .cap {
+    display: block;
+    color: var(--app-muted);
+    font-size: var(--text-xs);
+    font-weight: 900;
+  }
+
+  .val {
+    display: block;
+    min-height: var(--space-6);
+    font-size: var(--text-l);
+    font-weight: 900;
+    line-height: var(--space-6);
+  }
+
+  .tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+}

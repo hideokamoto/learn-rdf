@@ -1,0 +1,70 @@
+@layer components {
+  :host {
+    display: inline-block;
+  }
+
+  ion-button {
+    --background: var(--ion-card-background);
+    --border-color: var(--ion-border-color);
+    --border-width: var(--line);
+    --color: var(--ion-text-color);
+    --padding-end: var(--space-4);
+    --padding-start: var(--space-4);
+  }
+
+  .noun {
+    --background: var(--app-noun-soft);
+    --border-color: var(--ion-color-secondary);
+    --color: var(--ion-color-secondary);
+  }
+
+  .verb {
+    --background: var(--app-verb-soft);
+    --border-color: var(--app-verb);
+    --color: var(--app-verb);
+  }
+
+  .name {
+    --background: var(--app-name-soft);
+    --border-color: var(--ion-color-tertiary);
+    --color: var(--ion-color-tertiary);
+
+    font-family: var(--app-mono);
+  }
+
+  .chosen {
+    --background: var(--ion-color-primary);
+    --border-color: var(--ion-color-primary);
+    --color: var(--ion-color-primary-contrast);
+  }
+
+  .right,
+  .missed {
+    --background: var(--app-success-soft);
+    --border-color: var(--ion-color-success);
+    --color: var(--ion-color-success);
+  }
+
+  .wrong {
+    --background: var(--app-danger-soft);
+    --border-color: var(--ion-color-danger);
+    --color: var(--ion-color-danger);
+  }
+
+  .missed {
+    --border-style: dashed;
+  }
+
+  /* 使い終えたカードの薄さ。答えた後も読み返す文では、呼び出し側が 1 にする */
+  ion-button[disabled] {
+    opacity: var(--locked-opacity, 0.5);
+  }
+
+  /* 正誤の色は、押せなくなった後も読めるようにする */
+  .right[disabled],
+  .wrong[disabled],
+  .missed[disabled],
+  .chosen[disabled] {
+    opacity: 1;
+  }
+}
