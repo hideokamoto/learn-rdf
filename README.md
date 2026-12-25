@@ -10,6 +10,12 @@ npm test        # 単体テスト
 npm run build   # dist/ に出力。相対パスだけを使うので、どこに置いても動く
 ```
 
+## 公開
+
+main に push すると、GitHub Actions（`.github/workflows/pages.yml`）がリント、テスト、ビルドをして、GitHub Pages（<https://hideokamoto.github.io/learn-rdf/>）に公開する。プルリクエストでは公開せず、ビルドまで行う。
+
+Pages の有効化とリポジトリの設定は、Terraform（`circleci-infra` の `projects/learn-rdf/github.tf`）で管理する。画面からは変えない。
+
 ## 構成
 
 ```
