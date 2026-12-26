@@ -26,7 +26,10 @@ import { WordRows } from './word-rows';
               <span class="stamp">クリア</span>
             }
           </div>
-          <h2 tabindex="-1" data-anchor="q">{{ question.title }}</h2>
+          <div class="question-box">
+            <p class="question-label">問題</p>
+            <h2 tabindex="-1" data-anchor="q">{{ question.title }}</h2>
+          </div>
           <p class="inst">{{ question.inst }}</p>
           @if (fill(); as board) {
             <app-slot-board
@@ -75,11 +78,9 @@ import { WordRows } from './word-rows';
           }
         }
         <app-feedback data-anchor="note" [message]="note()" />
-        <div class="actions">
-          <ion-button fill="outline" shape="round" [disabled]="solved()" (click)="hint()">
-            ヒント
-          </ion-button>
-          <ion-button class="main" shape="round" [disabled]="!canAct()" (click)="act()">
+        <div class="foot">
+          <ion-button fill="outline" [disabled]="solved()" (click)="hint()"> ヒント </ion-button>
+          <ion-button [disabled]="!canAct()" (click)="act()">
             {{ label() }}
           </ion-button>
         </div>

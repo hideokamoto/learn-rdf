@@ -9,8 +9,8 @@
   }
 
   .box {
-    --tone: var(--ion-color-warning);
-    --soft: var(--app-warning-soft);
+    --tone: var(--ion-color-primary);
+    --soft: var(--app-primary-soft);
 
     padding: var(--space-3) var(--space-4);
     border-inline-start: var(--space-1) solid var(--tone);

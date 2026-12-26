@@ -19,22 +19,11 @@
     overflow-wrap: anywhere;
   }
 
-  .cat {
-    --ink: var(--ion-color-primary);
-    --soft: var(--app-primary-soft);
-  }
-
-  .person {
+  .literal {
     --ink: var(--ion-color-tertiary);
     --soft: var(--app-name-soft);
   }
 
-  .place {
-    --ink: var(--ion-color-success);
-    --soft: var(--app-success-soft);
-  }
-
-  .literal,
   .blank,
   .unknown {
     --ink: var(--app-muted);
@@ -42,9 +31,7 @@
   }
 
   .literal {
-    border-style: dashed;
     border-radius: var(--radius-s);
-    color: var(--ion-text-color);
   }
 
   .blank,
@@ -53,6 +40,6 @@
   }
 
   .lit {
-    outline: calc(var(--line) * 2) solid var(--ion-color-warning);
+    outline: calc(var(--line) * 2) solid var(--ion-color-primary);
   }
 }

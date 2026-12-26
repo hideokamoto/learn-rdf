@@ -63,7 +63,7 @@
   }
 
   .done {
-    color: var(--ion-color-success);
+    color: var(--ion-color-primary);
     font-size: var(--text-s);
     font-weight: 900;
   }

@@ -14,7 +14,7 @@
     --padding-end: var(--space-4);
     --padding-start: var(--space-4);
     --padding-top: var(--space-3);
-    --mark-size: 1.4em;
+    --mark-size: 1.8em;
   }
 
   /* 選んだ後も読み返すので、押せなくなっても薄くしない */
@@ -55,6 +55,10 @@
     text-align: start;
   }
 
+  .mark:empty::before {
+    content: counter(option, upper-alpha);
+  }
+
   .mark {
     display: grid;
     place-items: center;
@@ -68,9 +72,9 @@
     line-height: 1;
   }
 
-  /* 選んだだけの状態は、丸の中を塗る */
+  /* 選んだだけの状態は、丸を塗る */
   .chosen .mark {
-    padding: var(--space-1);
-    background: var(--mark-color) content-box;
+    background: var(--mark-color);
+    color: var(--app-on-color);
   }
 }

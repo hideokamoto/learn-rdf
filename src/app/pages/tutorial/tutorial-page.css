@@ -36,27 +36,10 @@
     font-size: var(--text-s);
   }
 
-  .stage {
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  /* 狭い画面では、旧版と同じく図を先に見せる */
-  .board {
-    order: -1;
-  }
-
-  @media (min-width: 860px) {
-    .stage {
-      grid-template-columns: minmax(0, 5fr) 7fr;
-      align-items: start;
-    }
-
-    .board {
-      position: sticky;
-      top: var(--space-4);
-      order: 0;
-    }
+  .kicker {
+    color: var(--app-muted);
+    font-size: var(--text-xs);
+    font-weight: 900;
   }
 
   .caption {
@@ -83,27 +66,12 @@
     gap: var(--space-3);
   }
 
-  .kicker {
-    color: var(--ion-color-secondary);
-    font-size: var(--text-xs);
-    font-weight: 900;
-  }
-
   h2 {
     font-size: var(--text-xl);
   }
 
   .lead {
     color: var(--app-muted);
-  }
-
-  .question {
-    padding: var(--space-3) var(--space-4);
-    border: var(--line) solid var(--ion-border-color);
-    border-radius: var(--radius-m);
-    background: var(--app-inset);
-    font-size: var(--text-l);
-    font-weight: 900;
   }
 
   .map {

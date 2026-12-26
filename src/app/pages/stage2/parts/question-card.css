@@ -3,41 +3,6 @@
     display: block;
   }
 
-  .step {
-    --track: 0.14em;
-
-    color: var(--ion-color-primary);
-    font-size: var(--text-xs);
-    font-weight: 900;
-    letter-spacing: var(--track);
-  }
-
-  h2 {
-    margin-top: calc(var(--space-2) * -1);
-    font-size: var(--text-xl);
-  }
-
-  /* 解くべき問い。1画面でいちばん目を引くところ */
-  .ask {
-    padding: var(--space-3) var(--space-4);
-    border: var(--line) solid var(--ion-color-warning);
-    border-radius: var(--radius-m);
-    background: var(--app-warning-soft);
-    font-size: var(--text-l);
-    font-weight: 900;
-    line-height: 1.6;
-  }
-
-  .ask .label {
-    --track: 0.14em;
-
-    display: block;
-    color: var(--ion-color-warning);
-    font-size: var(--text-xs);
-    font-weight: 900;
-    letter-spacing: var(--track);
-  }
-
   .phase {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

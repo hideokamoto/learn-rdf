@@ -9,23 +9,24 @@ import { Feedback, FeedbackMessage } from '../../shared/quiz/feedback';
 import { ChoiceStep } from './panel/choice-step';
 import { FinishPanel } from './panel/finish-panel';
 import { RichText } from './panel/rich-text';
-import { StepProgress } from './panel/step-progress';
 import { WordStep } from './panel/word-step';
 import { Attempt } from './tutorial-session';
 import {
   BOARD_CAPTION,
   BOARD_EMPTY,
+  END_NAME,
   FINISH_BOARD,
   GOAL_NOTE,
   GOAL_TITLE,
   LAST_LABEL,
   NEXT_LABEL,
+  STEP_NAMES,
   TOTAL,
   TutorialStep,
 } from './tutorial-steps';
 import { TutorialStore } from './tutorial-store';
 
-/** チュートリアル。左に問題、右につながりの図。狭い画面では図が上に来る */
+/** チュートリアル。左につながりの図、右に問題。狭い画面では図が上に来る */
 @Component({
   selector: 'app-tutorial-page',
   imports: [
@@ -38,30 +39,41 @@ import { TutorialStore } from './tutorial-store';
     ChoiceStep,
     FinishPanel,
     RichText,
-    StepProgress,
     WordStep,
   ],
   styleUrl: './tutorial-page.css',
   template: `
-    <app-stage-frame stage="tut" [wide]="true" [finished]="store.finished()">
-      <div class="goal">
-        <span class="badge" aria-hidden="true">◎</span>
-        <div class="words">
-          <p class="t">{{ goalTitle }}</p>
-          <p class="s">{{ goalNote }}</p>
+    <app-stage-frame stage="tut" [meter]="meter()" [finished]="store.finished()">
+      <ng-container story>
+        <div class="goal">
+          <span class="badge" aria-hidden="true">◎</span>
+          <div class="words">
+            <p class="t">{{ goalTitle }}</p>
+            <p class="s">{{ goalNote }}</p>
+          </div>
         </div>
-      </div>
+        <ion-card class="board">
+          <div class="card-body">
+            <p class="caption">{{ caption }}</p>
+            @if (board(); as graph) {
+              <app-graph [graph]="graph" />
+            } @else {
+              <p class="empty">{{ emptyNote }}</p>
+            }
+          </div>
+        </ion-card>
+      </ng-container>
 
-      <app-step-progress [done]="store.step()" />
-
-      <div class="stage">
+      @if (store.current()) {
         <ion-card class="panel">
           <div class="card-body">
             @if (store.current(); as step) {
               <p class="kicker">やってみよう</p>
               <h2 data-anchor="title" tabindex="-1">{{ step.title }}</h2>
               @for (block of step.blocks; track $index) {
-                <p [class]="block.kind"><app-rich [parts]="block.parts" /></p>
+                <p [class]="block.kind" [class.question-box]="block.kind === 'question'">
+                  <app-rich [parts]="block.parts" />
+                </p>
               }
               @if (step.build; as build) {
                 <app-word-step [task]="build" [attempt]="store.attempt()" (place)="place($event)" />
@@ -79,27 +91,16 @@ import { TutorialStore } from './tutorial-store';
                   <p><app-rich [parts]="step.reveal.body" /></p>
                   <p class="map">{{ step.reveal.map }}</p>
                 </app-concept-card>
-                <ion-button expand="block" shape="round" (click)="next()">
-                  {{ nextLabel() }}
-                </ion-button>
+                <div class="foot">
+                  <ion-button (click)="next()">{{ nextLabel() }}</ion-button>
+                </div>
               }
-            } @else {
-              <app-finish-panel (again)="restart()" />
             }
           </div>
         </ion-card>
-
-        <ion-card class="board">
-          <div class="card-body">
-            <p class="caption">{{ caption }}</p>
-            @if (board(); as graph) {
-              <app-graph [graph]="graph" />
-            } @else {
-              <p class="empty">{{ emptyNote }}</p>
-            }
-          </div>
-        </ion-card>
-      </div>
+      } @else {
+        <app-finish-panel (again)="restart()" />
+      }
     </app-stage-frame>
   `,
 })
@@ -112,6 +113,12 @@ export class TutorialPage {
   readonly caption = BOARD_CAPTION;
   readonly emptyNote = BOARD_EMPTY;
 
+  readonly meter = computed(() => ({
+    label: `ステップ ${Math.min(this.store.step() + 1, TOTAL)} / ${TOTAL}`,
+    detail: STEP_NAMES[this.store.step()] ?? END_NAME,
+    done: this.store.step(),
+    total: TOTAL,
+  }));
   readonly hint = computed(() => hintOf(this.store.attempt().hint));
   readonly nextLabel = computed(() => (this.store.step() === TOTAL - 1 ? LAST_LABEL : NEXT_LABEL));
   readonly board = computed(() =>

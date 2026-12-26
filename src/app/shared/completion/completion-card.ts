@@ -1,38 +1,47 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { IonButton, IonCard, NavController } from '@ionic/angular';
 import { Progress } from '../../core/progress/progress';
 import { StageKey } from '../../core/progress/stage-key';
 import { stageAfter, StageInfo, stageOf } from '../../core/stages';
 
-/** ステージを終えたときに出る、次の行き先 */
+type Other = StageInfo | undefined;
+
+/** ステージを終えた画面。結果は中に書き、次の行き先もここにまとめる */
 @Component({
-  selector: 'app-next-banner',
+  selector: 'app-completion-card',
   imports: [IonCard, IonButton],
-  styleUrl: './next-banner.css',
+  styleUrl: './completion-card.css',
   template: `
     <ion-card>
       <div class="card-body">
-        <p>
-          {{ info().name }} クリア ✓<br />
-          {{ message() }}
-        </p>
-        <div class="actions">
-          <ion-button fill="outline" shape="round" (click)="open('/')">一覧へ戻る</ion-button>
+        <p class="kicker">{{ info().name }} クリア</p>
+        <h2 tabindex="-1" [attr.data-anchor]="anchor()">{{ heading() || info().title }}</h2>
+        <ng-content />
+        <p class="message">{{ message() }}</p>
+        <div class="foot">
+          <ion-button fill="clear" (click)="open('/')">ホームへ</ion-button>
+          <ion-button fill="outline" (click)="again.emit()">もう一度やる</ion-button>
           @if (next(); as next) {
-            <ion-button shape="round" (click)="open(next.path)">{{ next.name }}へ →</ion-button>
+            <ion-button (click)="open(next.path)">{{ next.name }}へ →</ion-button>
           }
         </div>
       </div>
     </ion-card>
   `,
 })
-export class NextBanner {
+export class CompletionCard {
   readonly stage = input.required<StageKey>();
+  readonly heading = input('');
+  /** 画面の案内で使う、見出しの名前 */
+  readonly anchor = input('title');
+  /** 次のステージが無いときに案内する先 */
+  readonly other = input<Other>(undefined);
+  readonly again = output();
   readonly progress = inject(Progress);
   readonly nav = inject(NavController);
 
   readonly info = computed(() => stageOf(this.stage()));
-  readonly next = computed(() => stageAfter(this.stage()));
+  readonly next = computed(() => stageAfter(this.stage()) ?? this.other());
   readonly message = computed(() => nextMessage(this.next()) ?? leftMessage(this.progress.left()));
 
   open(path: string): void {

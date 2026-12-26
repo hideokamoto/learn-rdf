@@ -25,9 +25,9 @@
   }
 
   .name {
-    --background: var(--app-name-soft);
-    --border-color: var(--ion-color-tertiary);
-    --color: var(--ion-color-tertiary);
+    --background: var(--app-noun-soft);
+    --border-color: var(--ion-color-secondary);
+    --color: var(--ion-color-secondary);
 
     font-family: var(--app-mono);
   }

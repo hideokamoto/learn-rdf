@@ -417,7 +417,6 @@ export const STEPS: readonly TutorialStep[] = [
 
 export const FINISH_TITLE = '手を動かした分だけ、名前が付きました';
 export const FINISH_NOTE = 'この6つの動きが、そのままRDFで情報を扱うときの動きです。';
-export const AGAIN_LABEL = '最初からもう一度';
 export const FINISH_BOARD = TRACED;
 export const FINISH_ITEMS: readonly CheckedItem[] = [
   { name: '文を3つに割って作った' },

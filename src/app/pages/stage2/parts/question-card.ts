@@ -39,12 +39,9 @@ import { ProseView } from './prose-view';
   template: `
     <ion-card>
       <div class="card-body">
-        <p class="step">{{ question().step }}</p>
-        <h2 tabindex="-1" data-anchor="heading">{{ question().title }}</h2>
-        <app-prose [blocks]="question().intro" />
         @if (question().ask; as ask) {
-          <p class="ask">
-            <span class="label">{{ ask.label }}</span>
+          <p class="question-box">
+            <span class="question-label">{{ ask.label }}</span>
             {{ ask.text }}
           </p>
         }
@@ -79,9 +76,11 @@ import { ProseView } from './prose-view';
                 </app-word-button>
               }
             </div>
-            <ion-button expand="block" shape="round" [disabled]="!lockable()" (click)="lock()">
-              {{ locked() ? lockedLabel : lockLabel }}
-            </ion-button>
+            <div class="foot">
+              <ion-button [disabled]="!lockable()" (click)="lock()">
+                {{ locked() ? lockedLabel : lockLabel }}
+              </ion-button>
+            </div>
           }
         </section>
 
@@ -99,9 +98,9 @@ import { ProseView } from './prose-view';
                   </div>
                 }
                 @if (current($index)) {
-                  <ion-button expand="block" shape="round" (click)="reveal()">
-                    {{ step.button }}
-                  </ion-button>
+                  <div class="foot">
+                    <ion-button (click)="reveal()">{{ step.button }}</ion-button>
+                  </div>
                 }
               }
             }
@@ -135,9 +134,9 @@ import { ProseView } from './prose-view';
                 <p>{{ text }}</p>
               }
             </app-concept-card>
-            <ion-button expand="block" shape="round" color="success" (click)="next()">
-              {{ question().next }}
-            </ion-button>
+            <div class="foot">
+              <ion-button (click)="next()">{{ question().next }}</ion-button>
+            </div>
           </section>
         }
       </div>

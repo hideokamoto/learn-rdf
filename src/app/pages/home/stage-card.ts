@@ -26,7 +26,7 @@ import { StageInfo } from '../../core/stages';
             @if (done()) {
               <span class="done">✓ クリア済み</span>
             }
-            <ion-button shape="round" (click)="open(stage().path)">{{ startLabel() }}</ion-button>
+            <ion-button (click)="open(stage().path)">{{ startLabel() }}</ion-button>
           </div>
         </div>
       </div>

@@ -3,30 +3,6 @@
     display: block;
   }
 
-  .card-body {
-    justify-items: center;
-    text-align: center;
-  }
-
-  .badge {
-    --size: 72px;
-
-    display: grid;
-    place-items: center;
-    width: var(--size);
-    height: var(--size);
-    border: var(--line) solid var(--ion-color-success);
-    border-radius: 50%;
-    background: var(--app-success-soft);
-    color: var(--ion-color-success);
-    font-size: var(--text-2xl);
-    font-weight: 900;
-  }
-
-  h2 {
-    font-size: var(--text-xl);
-  }
-
   .sub {
     color: var(--app-muted);
   }
@@ -40,7 +16,6 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
-    justify-content: center;
   }
 
   .stat {
