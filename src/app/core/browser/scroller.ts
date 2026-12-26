@@ -14,6 +14,7 @@ export class Scroller {
   /** 次の問題へ切り替えたとき。先頭へ戻し、見出しを読み上げの起点にする */
   enter(heading: string): void {
     this.reveal('top', 'start');
+    this.afterRender(() => rewind(find('story')));
     this.afterRender(() => find(heading)?.focus({ preventScroll: true }));
   }
 
@@ -24,6 +25,13 @@ export class Scroller {
 
 function behavior(): ScrollBehavior {
   return prefersReducedMotion() ? 'instant' : 'smooth';
+}
+
+/** 貼り付く左の列は中で別にスクロールするので、ページとは別に戻す */
+function rewind(column: HTMLElement | null): void {
+  if (column) {
+    column.scrollTop = 0;
+  }
 }
 
 /** 裏に残っているページではなく、いま見えているページの中だけを探す */

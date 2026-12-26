@@ -20,9 +20,9 @@ import { StageHeader } from './stage-header';
       <ng-content select="[stageAction]" />
     </app-stage-header>
     <ion-content>
-      <div class="page">
-        <div class="story">
-          <header data-anchor="top">
+      <div class="page" data-anchor="top">
+        <div class="story" data-anchor="story">
+          <header>
             <p class="name">{{ info().name }}</p>
             <h1>{{ info().title }}</h1>
           </header>
