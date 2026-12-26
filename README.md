@@ -21,11 +21,12 @@ Pages の有効化とリポジトリの設定は、Terraform（`circleci-infra` 
 ```
 src/app/
   core/      進み具合の保存、ステージの一覧、URLとスクロール
-  shared/    frame（枠） graph（図） triple（文） quiz（選択肢・判定・用語カード）
+  shared/    frame（枠） progress（区切りの進み具合） completion（完了画面） graph（図） triple（文） quiz（選択肢・判定・用語カード）
   pages/     home / tutorial / stage1 / stage2 / lesson（ステージ3と4）
 ```
 
 - **教材の文章はデータに置く。** 画面の部品は、受け取ったものを見せるだけにする。
+- **色の役割は決まっている。** 緑は正解だけ。もの・ひとは青、関係は茶、値は紫。
 - **状態は1か所。** ステージごとに `*-session.ts`（純粋な関数。いまの状態と操作から次の状態を返す）と `*-store.ts`（`@Service()`。状態を signal で持ち、進み具合を保存する）に分ける。タブを行き来しても、store が残るので途中の状態は消えない。
 - **「始めた」「クリアした」の記録は `app-stage-frame` が付ける。** 各ステージは `finished` を渡す。
 - **保存データは信用しない。** キー `rdf-tutorial:v1` と形は公開済みなので変えない。読むときに `clampInt` で範囲内へ直す。

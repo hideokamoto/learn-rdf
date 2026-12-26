@@ -6,9 +6,11 @@ import { StageFrame } from '../../shared/frame/stage-frame';
 import { INTROS, LESSONS } from './content/lesson-content';
 import { StageKey } from '../../core/progress/stage-key';
 import { LessonKey } from './lesson-key';
-import { isOpen, percentOf } from './lesson-session';
+import { isOpen, LessonSession, q2Done } from './lesson-session';
+import { ProgressView } from '../../shared/progress/progress-meter';
 import { LessonStore } from './lesson-store';
 import { DoneView } from './view/done-view';
+import { ItemPremise } from './view/premise/item-premise';
 import { ItemView } from './view/item-view';
 import { LessonToolbar } from './view/lesson-toolbar';
 import { PrimerNote } from './view/primer-note';
@@ -16,19 +18,20 @@ import { PrimerNote } from './view/primer-note';
 /** ステージ3と4。教材の中身だけが違い、進み方は同じ */
 @Component({
   selector: 'app-lesson-page',
-  imports: [StageFrame, LessonToolbar, PrimerNote, ItemView, DoneView],
+  imports: [StageFrame, LessonToolbar, PrimerNote, ItemPremise, ItemView, DoneView],
   styleUrl: './lesson-page.css',
   template: `
-    <app-stage-frame [stage]="stage()" [finished]="session().finished">
-      <app-lesson-toolbar
-        stageToolbar
-        [aside]="aside()"
-        [meta]="meta()"
-        [percent]="percent()"
-        [jump]="!session().finished"
-      />
-      <p class="lead">{{ intro() }}</p>
-      <app-primer-note />
+    <app-stage-frame [stage]="stage()" [meter]="meter()" [finished]="session().finished">
+      @if (!session().finished) {
+        <app-lesson-toolbar stageAction />
+      }
+      <ng-container story>
+        <p class="lead">{{ intro() }}</p>
+        <app-primer-note />
+        @if (!session().finished) {
+          <app-item-premise [item]="item()" />
+        }
+      </ng-container>
       @if (session().finished) {
         <app-lesson-done
           [stage]="info()"
@@ -66,13 +69,7 @@ export class LessonPage {
   readonly item = computed(() => this.items()[this.session().step]);
   readonly info = computed(() => stageOf(this.stage()));
   readonly last = computed(() => this.session().step >= this.items().length - 1);
-  readonly percent = computed(() => percentOf(this.session(), this.items().length));
-  readonly aside = computed(() => (this.session().finished ? '' : this.named()));
-  readonly named = computed(() => `${this.info().name}「${this.info().title}」 ・ `);
-  readonly meta = computed(() =>
-    metaOf(this.session().finished, this.info().name, this.position()),
-  );
-  readonly position = computed(() => `項目 ${this.session().step + 1} / ${this.items().length}`);
+  readonly meter = computed(() => meterOf(this.session(), this.items().length));
   readonly other = computed(() => otherStage(this.stage(), this.progress.isDone('s3')));
 
   pickQ1(index: number): void {
@@ -118,8 +115,26 @@ export class LessonPage {
   }
 }
 
-function metaOf(finished: boolean, name: string, position: string): string {
-  return finished ? `${name} クリア` : position;
+function meterOf(session: LessonSession, total: number): ProgressView {
+  const label = itemLabel(session, total);
+  const detail = `問 ${questionNumber(session)} / 3`;
+  return { label, detail, done: doneCount(session, total), total };
+}
+
+function itemLabel({ step }: LessonSession, total: number): string {
+  return `項目 ${step + 1} / ${total}`;
+}
+
+function doneCount({ finished, step }: LessonSession, total: number): number {
+  return finished ? total : step;
+}
+
+function questionNumber({ q1, q2 }: LessonSession): number {
+  return q1 === null ? 1 : afterFirst(q2Done(q2));
+}
+
+function afterFirst(secondDone: boolean): number {
+  return secondDone ? 3 : 2;
 }
 
 const OTHER: Readonly<Record<LessonKey, StageKey>> = { s3: 's4', s4: 's3' };

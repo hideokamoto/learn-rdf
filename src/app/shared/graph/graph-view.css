@@ -34,8 +34,8 @@
   }
 
   .node.lit {
-    --shape-line: var(--ion-color-success);
-    --shape-fill: var(--app-success-soft);
+    --shape-line: var(--ion-color-primary);
+    --shape-fill: var(--app-primary-soft);
   }
 
   ellipse,
@@ -50,11 +50,7 @@
   }
 
   .edge.lit {
-    --ink: var(--ion-color-success);
-  }
-
-  .edge.derived {
-    --ink: var(--ion-color-tertiary);
+    --ink: var(--ion-color-primary);
   }
 
   .edge text {
@@ -83,6 +79,6 @@
 
   .node .badge {
     font-size: var(--badge-text);
-    fill: var(--ion-color-tertiary);
+    fill: var(--ion-color-secondary);
   }
 }

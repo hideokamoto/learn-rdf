@@ -1,20 +1,90 @@
 @layer components {
   :host {
     --label-size: var(--text-s);
+    --header-ink: #ffffff;
+    --header-bg: #27346a;
 
     display: block;
     z-index: 10;
   }
 
+  ion-toolbar {
+    --background: var(--header-bg);
+    --color: var(--header-ink);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .logo {
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  ion-segment {
+    --clear: transparent;
+
+    order: 3;
+    width: 100%;
+    background: var(--clear);
+  }
+
   ion-segment-button {
-    --color: var(--ion-text-color);
-    --color-checked: var(--ion-color-primary);
-    --indicator-color: var(--ion-color-primary);
+    --background-checked: var(--header-ink);
+    --color: var(--header-ink);
+    --color-checked: var(--header-bg);
+    --indicator-height: 0;
 
     min-width: 0;
+    min-height: var(--tap);
+    border-radius: var(--radius-s);
     font-size: var(--label-size);
     font-weight: 700;
     letter-spacing: normal;
     text-transform: none;
+  }
+
+  app-progress-meter {
+    flex: 1 1 60%;
+    order: 2;
+    color: var(--header-ink);
+  }
+
+  /* 狭い画面ではタブを「ホーム」だけにする。ステージはホームから選ぶ */
+  @media (width < 600px) {
+    ion-segment {
+      order: 1;
+      width: auto;
+      margin-inline-start: auto;
+    }
+
+    ion-segment-button:not([value='home']) {
+      display: none;
+    }
+  }
+
+  @media (width >= 600px) {
+    app-progress-meter {
+      --meter: 250px;
+
+      flex: none;
+      width: var(--meter);
+      margin-inline-start: auto;
+    }
+  }
+
+  @media (width >= 1100px) {
+    ion-segment {
+      order: 1;
+      flex: 1;
+      width: auto;
+      justify-content: flex-start;
+    }
   }
 }

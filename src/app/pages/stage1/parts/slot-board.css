@@ -75,8 +75,8 @@
   }
 
   .name {
-    --slot-ink: var(--ion-color-tertiary);
-    --slot-soft: var(--app-name-soft);
+    --slot-ink: var(--ion-color-secondary);
+    --slot-soft: var(--app-noun-soft);
   }
 
   ion-button {

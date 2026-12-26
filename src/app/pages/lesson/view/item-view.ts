@@ -3,7 +3,6 @@ import { IonButton, IonCard } from '@ionic/angular';
 import { Scroller } from '../../../core/browser/scroller';
 import { Feedback } from '../../../shared/quiz/feedback';
 import { Mark, Option } from '../../../shared/quiz/option';
-import { TripleView } from '../../../shared/triple/triple-view';
 import { LessonItem } from '../content/lesson-item';
 import {
   actionMark,
@@ -18,43 +17,19 @@ import { FinalView } from './final-view';
 import { actionText, q1Text, q3Text } from './lesson-text';
 
 /**
- * 1項目＝1ページ。前提データと1〜3問目が縦に並ぶ。
+ * 1〜3問目が縦に並ぶ。前提は app-item-premise が出す。
  * 2問目は1問目に答えたら、3問目は2問目を解いたら、その下に現れる
  */
 @Component({
   selector: 'app-lesson-item',
-  imports: [IonCard, IonButton, Option, Feedback, TripleView, FinalView],
+  imports: [IonCard, IonButton, Option, Feedback, FinalView],
   styleUrl: './item-view.css',
   template: `
-    <ion-card data-anchor="premise">
-      <div class="card-body">
-        <p class="data-label">前提（この項目のあいだ、ずっとこのページの上にあります）</p>
-        <h2 tabindex="-1" data-anchor="item-title">{{ item().title }}</h2>
-        <p class="lead" [innerHTML]="item().lead"></p>
-        @for (block of item().data; track block.label) {
-          <div class="data-box">
-            <p class="data-label">{{ block.label }}</p>
-            @for (row of block.rows; track $index) {
-              <app-triple [triple]="row" />
-            }
-          </div>
-        }
-        @if (item().query) {
-          <p class="query">
-            <code>{{ item().query }}</code>
-          </p>
-        }
-        @if (item().note) {
-          <p class="note">{{ item().note }}</p>
-        }
-      </div>
-    </ion-card>
-
     <ion-card>
       <div class="card-body">
         <p class="phase first">1問目：なぜ必要か気づく（答えた直後に正解と困りごと）</p>
-        <div class="ask">
-          <p class="data-label">問題</p>
+        <div class="question-box">
+          <p class="question-label">問題</p>
           <p>{{ item().q1 }}</p>
         </div>
         <p class="note">
@@ -98,11 +73,11 @@ import { actionText, q1Text, q3Text } from './lesson-text';
             </ul>
             <p class="note">{{ item().contrastNote }}</p>
           </div>
-          <div class="actions">
-            <ion-button shape="round" (click)="toQ2()">2問目へ（このページの下） ↓</ion-button>
+          <div class="foot">
+            <ion-button (click)="toQ2()">2問目へ（このページの下） ↓</ion-button>
           </div>
           <p class="note">
-            2問目はすぐ下に続いています。前提データと1問目は上に残るので、いつでもスクロールして見直せます。用語はまだ出しません。
+            2問目はすぐ下に続いています。前提データと1問目は残るので、いつでも見直せます。用語はまだ出しません。
           </p>
         }
       </div>
@@ -125,8 +100,8 @@ import { actionText, q1Text, q3Text } from './lesson-text';
               }
             </ul>
           </div>
-          <div class="ask">
-            <p class="data-label">操作</p>
+          <div class="question-box">
+            <p class="question-label">操作</p>
             <p>{{ item().q2Prompt }}</p>
           </div>
           <div class="options">
@@ -146,17 +121,15 @@ import { actionText, q1Text, q3Text } from './lesson-text';
               <p class="data-label">解決できたこと</p>
               <p>{{ item().solved }}</p>
             </div>
-            <div class="actions">
-              <ion-button shape="round" (click)="toQ3()">3問目へ（このページの下） ↓</ion-button>
+            <div class="foot">
+              <ion-button (click)="toQ3()">3問目へ（このページの下） ↓</ion-button>
             </div>
             <p class="note">
-              3問目もすぐ下に続いています。いま体験した解決にRDFの名前と記法を付けます。前提データは上のままです。
+              3問目もすぐ下に続いています。いま体験した解決にRDFの名前と記法を付けます。前提データはそのままです。
             </p>
           } @else {
-            <div class="actions">
-              <ion-button fill="outline" shape="round" (click)="showAction.emit()">
-                正しい操作を見る
-              </ion-button>
+            <div class="foot">
+              <ion-button fill="outline" (click)="showAction.emit()"> 正しい操作を見る </ion-button>
             </div>
           }
         </div>
@@ -174,8 +147,8 @@ import { actionText, q1Text, q3Text } from './lesson-text';
           </p>
           <p>{{ item().termIntro }}</p>
           <p class="point"><b>要点：</b>{{ item().recap }}</p>
-          <div class="ask">
-            <p class="data-label">問題（用語を使って解く）</p>
+          <div class="question-box">
+            <p class="question-label">問題（用語を使って解く）</p>
             <p>{{ item().q3 }}</p>
           </div>
           <div class="options">
@@ -193,13 +166,11 @@ import { actionText, q1Text, q3Text } from './lesson-text';
           @if (!open()) {
             <app-lesson-final [final]="item().final" />
           }
-          <div class="actions">
+          <div class="foot">
             @if (open()) {
-              <ion-button fill="outline" shape="round" (click)="showAnswer.emit()">
-                答えと理由を見る
-              </ion-button>
+              <ion-button fill="outline" (click)="showAnswer.emit()"> 答えと理由を見る </ion-button>
             } @else {
-              <ion-button shape="round" (click)="next.emit()">{{ nextLabel() }}</ion-button>
+              <ion-button (click)="next.emit()">{{ nextLabel() }}</ion-button>
             }
           </div>
         </div>

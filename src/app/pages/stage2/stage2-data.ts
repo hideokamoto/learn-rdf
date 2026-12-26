@@ -80,7 +80,6 @@ export interface Concept {
 }
 
 export interface Question {
-  readonly step: string;
   readonly title: string;
   readonly intro: readonly Block[];
   readonly ask?: Ask;
@@ -100,19 +99,8 @@ export const VERDICT = {
   miss: '予想は外れました。ここが今回のポイントです。',
 } as const;
 
-/** 進み具合の6つの名前 */
-export const TRAIL: readonly string[] = [
-  '合体',
-  '書いてない',
-  '逆引き',
-  '新語',
-  '行き止まり',
-  '答え誕生',
-];
-
 export const QUESTIONS: readonly Question[] = [
   {
-    step: 'STEP 1',
     title: '別々に作った、2つの図',
     intro: [
       say(
@@ -195,7 +183,6 @@ export const QUESTIONS: readonly Question[] = [
     next: '次の問題へ',
   },
   {
-    step: 'STEP 2',
     title: '書かれていない、は「違う」ではない',
     intro: [
       say(
@@ -237,7 +224,6 @@ export const QUESTIONS: readonly Question[] = [
     next: '次の問題へ',
   },
   {
-    step: 'STEP 3',
     title: '集めた目的と、違う質問',
     intro: [
       say('このデータは「', mark('本の作者を調べるため'), '」に集めたものです。'),
@@ -295,7 +281,6 @@ export const QUESTIONS: readonly Question[] = [
     next: '次の問題へ',
   },
   {
-    step: 'STEP 4',
     title: '新しい言葉を、勝手に足す',
     intro: [
       say(
@@ -358,7 +343,6 @@ export const QUESTIONS: readonly Question[] = [
     next: '次の問題へ',
   },
   {
-    step: 'STEP 5',
     title: '文字は、行き止まり',
     intro: [
       say(
@@ -421,7 +405,6 @@ export const QUESTIONS: readonly Question[] = [
     next: '最後の問題へ',
   },
   {
-    step: 'STEP 6 ・ 最終問題',
     title: '誰も書いていない答え',
     intro: [
       say(
@@ -470,12 +453,6 @@ export const QUESTIONS: readonly Question[] = [
     next: '結果を見る',
   },
 ];
-
-export const FINISH = {
-  step: 'CLEAR',
-  title: 'ステージ2、クリア',
-  again: 'もう一度やる',
-};
 
 const FEW = 'たくさん外れたのは、表や名簿の常識で考えていた証拠です。その違いこそがRDFの正体です。';
 const SOME = '外れた予想の数だけ、「表の常識」と「グラフの常識」の違いが見えたはずです。';

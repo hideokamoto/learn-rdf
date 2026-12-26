@@ -9,24 +9,24 @@
     color-scheme: light dark;
 
     /* 地と文字 */
-    --ion-background-color: light-dark(#edf1ee, #101613);
-    --ion-background-color-rgb: 237, 241, 238;
-    --ion-text-color: light-dark(#17211c, #e8efea);
-    --ion-text-color-rgb: 23, 33, 28;
-    --ion-border-color: light-dark(#d5ddd7, #2e3a34);
-    --ion-card-background: light-dark(#ffffff, #1a211d);
+    --ion-background-color: light-dark(#e9ecf3, #10131c);
+    --ion-background-color-rgb: 233, 236, 243;
+    --ion-text-color: light-dark(#1c2230, #e8eaf2);
+    --ion-text-color-rgb: 28, 34, 48;
+    --ion-border-color: light-dark(#dde1e8, #2f3648);
+    --ion-card-background: light-dark(#ffffff, #1a1f2c);
     --ion-item-background: var(--ion-card-background);
     --ion-toolbar-background: var(--ion-background-color);
-    --app-inset: light-dark(#f4f7f4, #131916);
-    --app-muted: light-dark(#5b6a62, #a3b3aa);
+    --app-inset: light-dark(#f6f7fb, #141824);
+    --app-muted: light-dark(#5d6577, #a6aec2);
 
     /* Ionic の役割色 */
-    --app-on-color: light-dark(#ffffff, #0b1512);
-    --ion-color-primary: light-dark(#0f766e, #2dd4bf);
-    --ion-color-primary-rgb: 15, 118, 110;
+    --app-on-color: light-dark(#ffffff, #0d1020);
+    --ion-color-primary: light-dark(#27346a, #aab8ff);
+    --ion-color-primary-rgb: 39, 52, 106;
     --ion-color-primary-contrast: var(--app-on-color);
-    --ion-color-primary-shade: light-dark(#0d6861, #28bba8);
-    --ion-color-primary-tint: light-dark(#27847d, #42d8c5);
+    --ion-color-primary-shade: light-dark(#222e5d, #96a2e0);
+    --ion-color-primary-tint: light-dark(#3d4879, #b3bfff);
     --ion-color-secondary: light-dark(#1d4ed8, #7db2ff);
     --ion-color-secondary-rgb: 29, 78, 216;
     --ion-color-secondary-contrast: var(--app-on-color);
@@ -37,35 +37,29 @@
     --ion-color-tertiary-contrast: var(--app-on-color);
     --ion-color-tertiary-shade: light-dark(#6023bf, #ac94e0);
     --ion-color-tertiary-tint: light-dark(#7c3edd, #cab1ff);
-    --ion-color-success: light-dark(#15703a, #5ee08d);
-    --ion-color-success-rgb: 21, 112, 58;
+    --ion-color-success: light-dark(#15803d, #5ee08d);
+    --ion-color-success-rgb: 21, 128, 61;
     --ion-color-success-contrast: var(--app-on-color);
-    --ion-color-success-shade: light-dark(#126333, #53c57c);
-    --ion-color-success-tint: light-dark(#2c7e4e, #6ee398);
-    --ion-color-warning: light-dark(#a44a08, #fbbf24);
-    --ion-color-warning-rgb: 164, 74, 8;
-    --ion-color-warning-contrast: var(--app-on-color);
-    --ion-color-warning-shade: light-dark(#904107, #dda820);
-    --ion-color-warning-tint: light-dark(#ad5c21, #fbc53a);
+    --ion-color-success-shade: light-dark(#127136, #53c57c);
+    --ion-color-success-tint: light-dark(#2c8d50, #6ee398);
     --ion-color-danger: light-dark(#b42318, #ff9b90);
     --ion-color-danger-rgb: 180, 35, 24;
     --ion-color-danger-contrast: var(--app-on-color);
     --ion-color-danger-shade: light-dark(#9e1f15, #e0887f);
     --ion-color-danger-tint: light-dark(#bc392f, #ffa59b);
     --ion-color-medium: var(--app-muted);
-    --ion-color-medium-rgb: 91, 106, 98;
+    --ion-color-medium-rgb: 93, 101, 119;
     --ion-color-medium-contrast: var(--app-on-color);
-    --ion-color-medium-shade: light-dark(#505d56, #8f9e96);
-    --ion-color-medium-tint: light-dark(#6b7972, #acbbb3);
+    --ion-color-medium-shade: light-dark(#525969, #9299ab);
+    --ion-color-medium-tint: light-dark(#6d7485, #afb6c8);
 
     /* 役割色の淡い地。文字色と必ず組で使う */
-    --app-primary-soft: light-dark(#dff2ee, #123b36);
-    --app-noun-soft: light-dark(#e3ecff, #1b2f52);
-    --app-verb: light-dark(#b03a08, #ffa866);
+    --app-primary-soft: light-dark(#eef0f8, #232a47);
+    --app-noun-soft: light-dark(#e8efff, #1b2f52);
+    --app-verb: light-dark(#a94a08, #ffa866);
     --app-verb-soft: light-dark(#fdeadb, #47260e);
-    --app-name-soft: light-dark(#eee7ff, #2f2355);
-    --app-success-soft: light-dark(#e0f5e7, #15321f);
-    --app-warning-soft: light-dark(#fdf0d8, #40300d);
+    --app-name-soft: light-dark(#f3edff, #2f2355);
+    --app-success-soft: light-dark(#e5f6eb, #15321f);
     --app-danger-soft: light-dark(#fde8e6, #452019);
 
     /* 文字 */
@@ -87,28 +81,26 @@
     --space-5: 24px;
     --space-6: 40px;
     --radius-s: 8px;
-    --radius-m: 14px;
-    --radius-l: 20px;
+    --radius-m: 8px;
+    --radius-l: 12px;
     --radius-pill: 999px;
     --line: 1.5px;
     --tap: 44px;
-    --page-width: 800px;
-    --page-wide: 1080px;
-    --app-shadow: 0 8px 24px light-dark(rgb(23 33 28 / 0.08), rgb(0 0 0 / 0.35));
+    --page-width: 1280px;
+    --app-shadow: 0 8px 24px light-dark(rgb(28 34 48 / 0.05), rgb(0 0 0 / 0.35));
   }
 
   /* rgb() の材料になる変数は light-dark() を使えないので、暗い側だけ入れ替える */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme='light']) {
-      --ion-background-color-rgb: 16, 22, 19;
-      --ion-text-color-rgb: 232, 239, 234;
-      --ion-color-primary-rgb: 45, 212, 191;
+      --ion-background-color-rgb: 16, 19, 28;
+      --ion-text-color-rgb: 232, 234, 242;
+      --ion-color-primary-rgb: 170, 184, 255;
       --ion-color-secondary-rgb: 125, 178, 255;
       --ion-color-tertiary-rgb: 196, 168, 255;
       --ion-color-success-rgb: 94, 224, 141;
-      --ion-color-warning-rgb: 251, 191, 36;
       --ion-color-danger-rgb: 255, 155, 144;
-      --ion-color-medium-rgb: 163, 179, 170;
+      --ion-color-medium-rgb: 166, 174, 194;
     }
   }
 
@@ -119,15 +111,14 @@
 
   :root[data-theme='dark'] {
     color-scheme: dark;
-    --ion-background-color-rgb: 16, 22, 19;
-    --ion-text-color-rgb: 232, 239, 234;
-    --ion-color-primary-rgb: 45, 212, 191;
+    --ion-background-color-rgb: 16, 19, 28;
+    --ion-text-color-rgb: 232, 234, 242;
+    --ion-color-primary-rgb: 170, 184, 255;
     --ion-color-secondary-rgb: 125, 178, 255;
     --ion-color-tertiary-rgb: 196, 168, 255;
     --ion-color-success-rgb: 94, 224, 141;
-    --ion-color-warning-rgb: 251, 191, 36;
     --ion-color-danger-rgb: 255, 155, 144;
-    --ion-color-medium-rgb: 163, 179, 170;
+    --ion-color-medium-rgb: 166, 174, 194;
   }
 }
 
@@ -203,6 +194,10 @@
     white-space: normal;
   }
 
+  ion-button {
+    --border-radius: var(--radius-s);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * {
       animation-duration: 1ms;
@@ -212,6 +207,53 @@
 }
 
 @layer components {
+  /* 主ボタンの置き場所。広い画面は右下、狭い画面は下に全幅 */
+  .foot {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-2);
+  }
+
+  @media (width >= 600px) {
+    .foot {
+      flex-flow: row wrap;
+      justify-content: flex-end;
+    }
+
+    .foot > ion-button:last-child {
+      --primary-width: 240px;
+
+      min-width: var(--primary-width);
+    }
+  }
+
+  /* どの画面の問いも同じ箱で見せる */
+  .question-box {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border: var(--line) solid var(--ion-color-primary);
+    border-radius: var(--radius-s);
+    background: var(--app-primary-soft);
+    font-size: var(--text-l);
+    font-weight: 900;
+    line-height: 1.6;
+  }
+
+  .question-box .question-label {
+    color: var(--app-muted);
+    font-size: var(--text-xs);
+  }
+
+  /* 選択肢の A・B・C */
+  :has(> app-option) {
+    counter-reset: option;
+  }
+
+  app-option {
+    counter-increment: option;
+  }
+
   /* 操作に反応して首を振る。押し直しても毎回動くように、付け外しではなく要素ごと作り直して使う */
   @keyframes shake {
     25% {

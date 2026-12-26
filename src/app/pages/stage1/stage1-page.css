@@ -6,20 +6,4 @@
   .lead strong {
     color: var(--ion-text-color);
   }
-
-  .count {
-    font-size: var(--text-l);
-  }
-
-  .count b {
-    color: var(--ion-color-primary);
-    font-size: var(--text-xl);
-  }
-
-  .miss {
-    align-self: center;
-    color: var(--app-muted);
-    font-size: var(--text-s);
-    font-weight: 500;
-  }
 }

@@ -1,0 +1,136 @@
+@layer components {
+  :host {
+    display: block;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  .data-label {
+    color: var(--app-muted);
+    font-size: var(--text-xs);
+    font-weight: 900;
+  }
+
+  .lead,
+  .note {
+    color: var(--app-muted);
+  }
+
+  .note {
+    font-size: var(--text-s);
+  }
+
+  .lead b {
+    color: var(--ion-text-color);
+  }
+
+  .data-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border: var(--line) solid var(--ion-border-color);
+    border-radius: var(--radius-s);
+    background: var(--app-inset);
+  }
+
+  .rows {
+    display: grid;
+    gap: var(--space-2);
+    font-size: var(--text-s);
+  }
+
+  .star {
+    display: none;
+  }
+
+  ul {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* 主語の右に幹を立て、枝の先に値を置く */
+  li {
+    --stub: var(--space-5);
+
+    display: grid;
+    grid-template-columns: var(--stub) max-content minmax(var(--stub), 1fr) minmax(0, max-content);
+    gap: var(--space-2);
+    align-items: center;
+    padding-block: var(--space-2);
+    background: linear-gradient(var(--app-verb), var(--app-verb)) left / var(--line) 100% no-repeat;
+  }
+
+  /* 幹は、最初の枝から最後の枝までだけ */
+  li:first-child {
+    background-position: left bottom;
+    background-size: var(--line) 50%;
+  }
+
+  li:last-child {
+    background-position: left top;
+    background-size: var(--line) 50%;
+  }
+
+  li:only-child {
+    background-size: 0 0;
+  }
+
+  li::before,
+  li::after {
+    content: '';
+    border-block-start: var(--line) solid var(--app-verb);
+  }
+
+  li::after {
+    order: 1;
+  }
+
+  li app-term {
+    order: 2;
+  }
+
+  li::before {
+    margin-inline-end: calc(-1 * var(--space-2));
+  }
+
+  .predicate {
+    color: var(--app-verb);
+    font-size: var(--text-s);
+    font-weight: 900;
+  }
+
+  /* 図が読める広さがあるときは、一覧の代わりに図を見せる */
+  @media (width >= 900px) {
+    .star {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .drawn {
+      background: radial-gradient(var(--ion-border-color) var(--line), var(--app-inset) var(--line))
+        0 0 / var(--space-4) var(--space-4);
+    }
+
+    .drawn .rows {
+      display: none;
+    }
+  }
+
+  .query {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-s);
+    background: var(--app-inset);
+    font-weight: 700;
+  }
+
+  .query code {
+    font-size: var(--text-s);
+    overflow-wrap: anywhere;
+  }
+}

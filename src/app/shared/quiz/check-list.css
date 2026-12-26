@@ -30,13 +30,13 @@
     align-self: start;
     margin-block: var(--space-2);
     margin-inline-end: var(--space-3);
-    color: var(--ion-color-success);
+    color: var(--ion-color-primary);
     font-weight: 900;
   }
 
   code {
     display: block;
-    color: var(--ion-color-tertiary);
+    color: var(--app-muted);
     font-size: var(--text-s);
     overflow-wrap: anywhere;
   }

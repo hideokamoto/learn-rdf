@@ -1,16 +1,11 @@
 @layer components {
   :host {
     --bullet: 1.3em;
-    --clear: transparent;
     --track: 0.1em;
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
-  }
-
-  h2 {
-    font-size: var(--text-xl);
   }
 
   .data-label {
@@ -29,10 +24,6 @@
     font-size: var(--text-s);
   }
 
-  .lead b {
-    color: var(--ion-text-color);
-  }
-
   ul {
     display: grid;
     gap: var(--space-1);
@@ -42,8 +33,6 @@
   }
 
   /* 枠つきのまとまり。色だけを役割ごとに変える */
-  .data-box,
-  .ask,
   .answer,
   .why,
   .contrast,
@@ -58,37 +47,13 @@
     background: var(--app-inset);
   }
 
-  .data-box {
-    border-color: var(--ion-border-color);
-    border-style: dashed;
-  }
-
-  .ask {
-    border-color: var(--ion-border-color);
-    background: var(--clear);
-    font-size: var(--text-l);
-    font-weight: 900;
-  }
-
-  .answer,
-  .solved,
-  .recap {
+  .answer {
     border-color: var(--ion-color-success);
     background: var(--app-success-soft);
   }
 
-  .answer .data-label,
-  .solved .data-label,
-  .recap .data-label {
+  .answer .data-label {
     color: var(--ion-color-success);
-  }
-
-  .contrast {
-    background: var(--app-warning-soft);
-  }
-
-  .contrast .data-label {
-    color: var(--ion-color-warning);
   }
 
   .result {
@@ -96,24 +61,8 @@
   }
 
   .result.changed {
-    border-color: var(--ion-color-warning);
-    background: var(--app-warning-soft);
-  }
-
-  .result.changed .data-label {
-    color: var(--ion-color-warning);
-  }
-
-  .query {
-    padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius-s);
-    background: var(--app-warning-soft);
-    font-weight: 700;
-  }
-
-  .query code {
-    font-size: var(--text-s);
-    overflow-wrap: anywhere;
+    border-color: var(--ion-color-primary);
+    background: var(--app-primary-soft);
   }
 
   /* 何問目かの札 */
@@ -130,16 +79,6 @@
     font-weight: 900;
   }
 
-  .second {
-    --tone: var(--ion-color-warning);
-    --soft: var(--app-warning-soft);
-  }
-
-  .third {
-    --tone: var(--ion-color-tertiary);
-    --soft: var(--app-name-soft);
-  }
-
   .concept {
     font-size: var(--text-2xl);
     font-weight: 900;
@@ -151,8 +90,8 @@
     max-width: 100%;
     padding: var(--space-1) var(--space-3);
     border-radius: var(--radius-s);
-    background: var(--app-name-soft);
-    color: var(--ion-color-tertiary);
+    background: var(--app-primary-soft);
+    color: var(--ion-color-primary);
     font-size: var(--text-s);
     font-weight: 700;
     overflow-wrap: anywhere;
@@ -165,22 +104,12 @@
   }
 
   .point b {
-    color: var(--ion-color-tertiary);
+    color: var(--ion-color-primary);
   }
 
   .options {
     display: grid;
     gap: var(--space-3);
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-  }
-
-  app-triple {
-    font-size: var(--text-s);
   }
 
   /* 固定の帯の下に隠れないよう、案内の行き先を少し下げる */

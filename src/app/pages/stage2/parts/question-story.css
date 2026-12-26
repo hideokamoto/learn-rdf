@@ -1,0 +1,9 @@
+@layer components {
+  :host {
+    display: block;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+}

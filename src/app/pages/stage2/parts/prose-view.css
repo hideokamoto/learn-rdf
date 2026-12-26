@@ -15,7 +15,7 @@
   .mark {
     --clear: transparent;
 
-    background: linear-gradient(var(--clear) 62%, var(--app-warning-soft) 62%);
+    background: linear-gradient(var(--clear) 62%, var(--app-primary-soft) 62%);
     font-weight: 900;
   }
 
@@ -122,6 +122,6 @@
     margin-inline: calc(var(--space-2) * -1);
     padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-s);
-    background: var(--app-warning-soft);
+    background: var(--app-primary-soft);
   }
 }
