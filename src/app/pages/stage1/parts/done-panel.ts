@@ -16,7 +16,7 @@ function proof(question: Question): CheckedItem {
   imports: [CompletionCard, CheckList],
   styleUrl: './done-panel.css',
   template: `
-    <app-completion-card stage="s1" heading="全6項目クリア" anchor="q" (again)="again()">
+    <app-completion-card stage="s1" heading="全6項目クリア" anchor="q" [share]="share" (again)="again()">
       <p class="sub">チュートリアルでやったことを、全部自分の手で確かめられました。</p>
       <app-check-list [items]="items" />
       <div class="stats">
@@ -33,6 +33,7 @@ function proof(question: Question): CheckedItem {
 export class DonePanel {
   readonly store = inject(Stage1Store);
   readonly scroller = inject(Scroller);
+  readonly share = { stage: 's1' } as const;
   readonly view = this.store.session;
   readonly items = QUESTIONS.map((question) => proof(question));
 

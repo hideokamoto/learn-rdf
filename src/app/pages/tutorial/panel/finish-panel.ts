@@ -8,7 +8,7 @@ import { FINISH_ITEMS, FINISH_NOTE, FINISH_TITLE } from '../tutorial-steps';
   selector: 'app-finish-panel',
   imports: [CompletionCard, CheckList],
   template: `
-    <app-completion-card stage="tut" [heading]="title" (again)="again.emit()">
+    <app-completion-card stage="tut" [heading]="title" [share]="share" (again)="again.emit()">
       <app-check-list [items]="items" />
       <p>{{ note }}</p>
     </app-completion-card>
@@ -16,6 +16,7 @@ import { FINISH_ITEMS, FINISH_NOTE, FINISH_TITLE } from '../tutorial-steps';
 })
 export class FinishPanel {
   readonly again = output();
+  readonly share = { stage: 'tut' } as const;
   readonly title = FINISH_TITLE;
   readonly items = FINISH_ITEMS;
   readonly note = FINISH_NOTE;

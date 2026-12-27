@@ -23,7 +23,13 @@
             "outputPath": {
               "base": "dist",
               "browser": ""
-            }
+            },
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ]
           },
           "configurations": {
             "production": {
