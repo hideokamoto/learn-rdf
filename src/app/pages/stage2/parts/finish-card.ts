@@ -11,7 +11,7 @@ import { Stage2Store } from '../stage2-store';
   imports: [CompletionCard, CheckList],
   styleUrl: './finish-card.css',
   template: `
-    <app-completion-card stage="s2" anchor="heading" (again)="again()">
+    <app-completion-card stage="s2" anchor="heading" [share]="share()" (again)="again()">
       <p class="score">
         予想的中 <b>{{ hits() }}</b> / {{ total }}
       </p>
@@ -28,6 +28,7 @@ export class FinishCard {
 
   readonly hits = computed(() => this.store.session().hits);
   readonly message = computed(() => FINAL_MESSAGES[this.hits()]);
+  readonly share = computed(() => ({ stage: 's2' as const, hits: this.hits() }));
 
   again(): void {
     this.store.restart();

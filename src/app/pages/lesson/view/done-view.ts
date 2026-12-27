@@ -1,5 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import { StageInfo } from '../../../core/stages';
+import type { LessonStage, ShareResult } from '../../../core/share/share';
 import { CompletionCard } from '../../../shared/completion/completion-card';
 import { CheckedItem, CheckList } from '../../../shared/quiz/check-list';
 import { LessonItem } from '../content/lesson-item';
@@ -17,6 +18,7 @@ type Other = StageInfo | undefined;
     <app-completion-card
       [stage]="stage().key"
       [other]="other()"
+      [share]="share()"
       anchor="item-title"
       (again)="restart.emit()"
     >
@@ -38,8 +40,13 @@ export class DoneView {
   readonly other = input<Other>(undefined);
   readonly restart = output();
   readonly checks = computed(() => this.items().map(toCheck));
+  readonly share = computed(() => shareOf(this.stage().key as LessonStage, this.session()));
 }
 
 function toCheck(item: LessonItem): CheckedItem {
   return { name: item.concept, code: item.code };
+}
+
+function shareOf(stage: LessonStage, session: LessonSession): ShareResult {
+  return { stage, q1: session.q1Correct, q3: session.q3FirstTry };
 }

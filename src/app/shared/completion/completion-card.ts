@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, output } from '@angular/core';
 import { IonButton, IonCard, NavController } from '@ionic/angular';
 import { Progress } from '../../core/progress/progress';
+import { ShareResult, xShareUrl } from '../../core/share/share';
 import { StageKey } from '../../core/progress/stage-key';
 import { stageAfter, StageInfo, stageOf } from '../../core/stages';
 
@@ -21,6 +22,11 @@ type Other = StageInfo | undefined;
         <div class="foot">
           <ion-button fill="clear" (click)="open('/')">ホームへ</ion-button>
           <ion-button fill="outline" (click)="again.emit()">もう一度やる</ion-button>
+          @if (xShare(); as href) {
+            <ion-button fill="outline" [href]="href" target="_blank" rel="noopener noreferrer">
+              Xで結果をシェア
+            </ion-button>
+          }
           @if (next(); as next) {
             <ion-button (click)="open(next.path)">{{ next.name }}へ →</ion-button>
           }
@@ -36,6 +42,7 @@ export class CompletionCard {
   readonly anchor = input('title');
   /** 次のステージが無いときに案内する先 */
   readonly other = input<Other>(undefined);
+  readonly share = input<ShareResult>();
   readonly again = output();
   readonly progress = inject(Progress);
   readonly nav = inject(NavController);
@@ -43,10 +50,15 @@ export class CompletionCard {
   readonly info = computed(() => stageOf(this.stage()));
   readonly next = computed(() => stageAfter(this.stage()) ?? this.other());
   readonly message = computed(() => nextMessage(this.next()) ?? leftMessage(this.progress.left()));
+  readonly xShare = computed(() => xShareOf(this.share()));
 
   open(path: string): void {
     void this.nav.navigateRoot(path, { animated: false });
   }
+}
+
+function xShareOf(result: ShareResult | undefined): string | null {
+  return result ? xShareUrl(result) : null;
 }
 
 function nextMessage(next: StageInfo | undefined): string | undefined {
