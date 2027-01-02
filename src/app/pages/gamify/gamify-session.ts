@@ -96,10 +96,11 @@ export interface CollectionState {
   readonly lastCard: string | null;
   readonly lastDuplicate: boolean;
   readonly lastTone: Tone;
+  readonly lastFact: string | null;
 }
 
 export function startCollection(): CollectionState {
-  return { question: 0, shards: 2, xp: 0, opened: 0, collection: [], lastCard: null, lastDuplicate: false, lastTone: 'none' };
+  return { question: 0, shards: 2, xp: 0, opened: 0, collection: [], lastCard: null, lastDuplicate: false, lastTone: 'none', lastFact: null };
 }
 
 export function collectionQuestionOf(state: CollectionState): CollectionQuestion {
@@ -107,11 +108,12 @@ export function collectionQuestionOf(state: CollectionState): CollectionQuestion
 }
 
 export function answerCollection(state: CollectionState, choice: string): CollectionState {
-  return choice === collectionQuestionOf(state).answer ? correctCollection(state) : { ...state, lastTone: 'ng' };
+  const question = collectionQuestionOf(state);
+  return choice === question.answer ? correctCollection(state, question.fact) : { ...state, lastTone: 'ng' };
 }
 
-function correctCollection(state: CollectionState): CollectionState {
-  return { ...state, question: state.question + 1, shards: state.shards + 1, xp: state.xp + 10, lastTone: 'ok' };
+function correctCollection(state: CollectionState, fact: string): CollectionState {
+  return { ...state, question: state.question + 1, shards: state.shards + 1, xp: state.xp + 10, lastTone: 'ok', lastFact: fact };
 }
 
 export function canOpenCollectionPack(state: CollectionState): boolean {

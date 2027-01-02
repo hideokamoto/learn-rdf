@@ -50,6 +50,11 @@ it('コレクションは正解するとかけらが増えて次へ進む', () =
   expect({ shards: answered.shards, question: answered.question }).toEqual({ shards: 3, question: 1 });
 });
 
+it('コレクションは正解した問題の解説を残す', () => {
+  expect(answerCollection(startCollection(), COLLECTION_QUESTIONS[0].answer).lastFact).toBe(COLLECTION_QUESTIONS[0].fact);
+  expect(answerCollection(startCollection(), COLLECTION_QUESTIONS[0].answer).lastFact).not.toBe(COLLECTION_QUESTIONS[1].fact);
+});
+
 it('コレクションは1問正解でパックを開ける', () => {
   const opened = openedPack();
   expect({ shards: opened.shards, opened: opened.opened, collection: opened.collection }).toEqual({ shards: 0, opened: 1, collection: [COLLECTION_CARDS[0].id] });

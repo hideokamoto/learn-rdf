@@ -38,7 +38,7 @@ import {
                 </ion-button>
               }
             </div>
-            <p class="fact" [class.show]="state().lastTone === 'ok'">{{ question().fact }}</p>
+            <p class="fact" [class.show]="state().lastTone === 'ok'">{{ state().lastFact }}</p>
           </section>
           <section class="pack">
             <div class="machine" [class.ready]="canOpen()">
