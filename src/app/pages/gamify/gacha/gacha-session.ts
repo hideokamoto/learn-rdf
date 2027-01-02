@@ -68,6 +68,10 @@ export function buyGachaTicket(state: GachaState): GachaState {
   return state.xp >= 100 ? { ...state, xp: state.xp - 100, tickets: state.tickets + 1 } : state;
 }
 
+export function rechargeGachaTicket(state: GachaState): GachaState {
+  return state.tickets < 3 ? { ...state, tickets: state.tickets + 1 } : state;
+}
+
 export function gachaLevel(state: GachaState): number {
   return 1 + Math.floor(state.totalXp / 150);
 }

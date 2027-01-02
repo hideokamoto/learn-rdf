@@ -1,4 +1,4 @@
-import { Component, computed, OnDestroy, signal } from '@angular/core';
+import { Component, computed, OnDestroy, OnInit, signal } from '@angular/core';
 import {
   buyGachaTicket,
   completedGachaSets,
@@ -8,6 +8,7 @@ import {
   gachaCardOf,
   gachaLevel,
   pullGacha,
+  rechargeGachaTicket,
   setCompleted,
   startGacha,
 } from './gacha-session';
@@ -42,6 +43,9 @@ const SET_IDS = Object.keys(GACHA_SETS);
             <span class="drop"></span>
           </div>
           <p class="pity">SR確定まで {{ pityIn() }} 回</p>
+          @if (state().tickets < 3) {
+            <p class="pity">NEXT TICKET {{ chargeIn() }}s</p>
+          }
           <button type="button" class="pull" [disabled]="!canPull()" (click)="pull()">
             <strong>{{ phase() === 'pulling' ? 'OPENING' : 'PULL' }}</strong>
             <span>1 TICKET</span>
@@ -91,7 +95,7 @@ const SET_IDS = Object.keys(GACHA_SETS);
     </section>
   `,
 })
-export class GachaGame implements OnDestroy {
+export class GachaGame implements OnInit, OnDestroy {
   readonly state = signal(startGacha());
   readonly phase = signal<GachaPhase>('idle');
   readonly sets = SET_IDS;
@@ -100,10 +104,32 @@ export class GachaGame implements OnDestroy {
   readonly xpProgress = computed(() => this.state().xp % 100);
   readonly pityIn = computed(() => 5 - (this.state().pulls % 5));
   readonly canPull = computed(() => this.state().tickets > 0 && this.phase() !== 'pulling');
+  readonly chargeIn = signal(10);
   timer = 0;
+  chargeTimer = 0;
+
+  ngOnInit(): void {
+    this.chargeTimer = window.setInterval(() => this.chargeTick(), 1000);
+  }
 
   ngOnDestroy(): void {
     window.clearTimeout(this.timer);
+    window.clearInterval(this.chargeTimer);
+  }
+
+  chargeTick(): void {
+    const remaining = this.chargeIn() - 1;
+    this.chargeIn.set(remaining);
+    this.rechargeIfDue(remaining);
+  }
+
+  rechargeIfDue(remaining: number): void {
+    if (remaining <= 0) { this.recharge(); }
+  }
+
+  recharge(): void {
+    this.state.update(rechargeGachaTicket);
+    this.chargeIn.set(10);
   }
 
   pull(): void {

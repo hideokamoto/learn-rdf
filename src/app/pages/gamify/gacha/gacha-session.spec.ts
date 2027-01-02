@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { buyGachaTicket, gachaCardOf, gachaLevel, GachaState, pullGacha, startGacha } from './gacha-session';
+import { buyGachaTicket, gachaCardOf, gachaLevel, GachaState, pullGacha, rechargeGachaTicket, startGacha } from './gacha-session';
 
 it('ガチャはチケットを消費してカードを引く', () => {
   const state = pullGacha(startGacha(), 0.1, 0);
@@ -39,4 +39,10 @@ it('チケット交換でレベルは下がらない', () => {
 it('5回目は低い乱数でもSR確定になる', () => {
   const fifth: GachaState = { ...startGacha(), pulls: 4 };
   expect(gachaCardOf(pullGacha(fifth, 0.1, 0))?.rarity).toBe('SR');
+});
+
+it('チケットは時間回復するが上限3で止まる', () => {
+  const empty: GachaState = { ...startGacha(), tickets: 0 };
+  const full: GachaState = { ...startGacha(), tickets: 3 };
+  expect([rechargeGachaTicket(empty).tickets, rechargeGachaTicket(full).tickets]).toEqual([1, 3]);
 });
