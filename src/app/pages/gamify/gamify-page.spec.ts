@@ -23,7 +23,13 @@ it('選んでいないゲームはhiddenで隠す', () => {
   const fixture = render();
   fixture.componentInstance.select('collection');
   fixture.detectChanges();
-  expect([fixture.nativeElement.querySelector('app-rush-game')?.hidden, fixture.nativeElement.querySelector('app-collection-game')?.hidden]).toEqual([true, false]);
+  expect([fixture.nativeElement.querySelector('[data-game-panel="rush"]')?.hidden, fixture.nativeElement.querySelector('[data-game-panel="collection"]')?.hidden]).toEqual([true, false]);
+});
+
+it('選んでいないゲームを隠すCSSが注入される', () => {
+  render();
+  const css = [...document.querySelectorAll('style')].map((style) => style.textContent).join('\n');
+  expect(css).toContain('[data-game-panel][hidden]');
 });
 
 it('ダンジョンの地図には宝箱までの必須ルートが5本描かれる', () => {
