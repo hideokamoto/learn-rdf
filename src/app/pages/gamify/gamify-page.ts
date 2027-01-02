@@ -55,15 +55,9 @@ const MODES: readonly ModeInfo[] = [
             </button>
           }
         </div>
-        @if (current() === 'rush') {
-          <app-rush-game />
-        }
-        @if (current() === 'collection') {
-          <app-collection-game />
-        }
-        @if (current() === 'dungeon') {
-          <app-dungeon-game />
-        }
+        <app-rush-game [hidden]="current() !== 'rush'" />
+        <app-collection-game [hidden]="current() !== 'collection'" />
+        <app-dungeon-game [hidden]="current() !== 'dungeon'" />
       </div>
     </ion-content>
   `,
