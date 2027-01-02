@@ -24,7 +24,7 @@ it('敵を倒すと報酬選択になる', () => {
 
 it('報酬を選ぶと次の敵が出る', () => {
   const state = chooseDungeonReward(firstDead(), 'power');
-  expect([state.enemyIndex, state.enemyHp, state.power]).toEqual([1, DUNGEON_ENEMIES[1].hp, 2]);
+  expect([state.enemyIndex, state.enemyHp, state.power, state.lastDamage]).toEqual([1, DUNGEON_ENEMIES[1].hp, 2, 0]);
 });
 
 it('間違えると反撃を受ける', () => {

@@ -93,7 +93,7 @@ function hurtPlayer(state: DungeonState, attack: number): DungeonState {
 function applyReward(state: DungeonState, reward: DungeonReward): DungeonState {
   const boosted = rewardState(state, reward);
   const enemyIndex = nextEnemyIndex(state);
-  return { ...boosted, enemyIndex, enemyHp: DUNGEON_ENEMIES[enemyIndex].hp, rewardPending: false, lastTone: 'none' };
+  return { ...boosted, enemyIndex, enemyHp: DUNGEON_ENEMIES[enemyIndex].hp, rewardPending: false, lastTone: 'none', lastFact: null, lastDamage: 0, lastTaken: 0 };
 }
 
 function nextEnemyIndex(state: DungeonState): number {
