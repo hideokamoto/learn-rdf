@@ -157,6 +157,12 @@
     rotate: -4deg;
   }
 
+  .edge-e {
+    inset: 24% auto auto 72%;
+    width: 28%;
+    rotate: 105deg;
+  }
+
   .legend {
     align-items: flex-start;
     flex-direction: column;

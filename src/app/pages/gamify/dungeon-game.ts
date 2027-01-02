@@ -36,6 +36,7 @@ import {
               <span class="edge edge-b" aria-hidden="true"></span>
               <span class="edge edge-c" aria-hidden="true"></span>
               <span class="edge edge-d" aria-hidden="true"></span>
+              <span class="edge edge-e" aria-hidden="true"></span>
               @for (node of nodes; track node) {
                 <ion-button
                   [class]="nodeClass(node)"
