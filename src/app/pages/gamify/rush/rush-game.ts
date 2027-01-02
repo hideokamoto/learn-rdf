@@ -88,6 +88,7 @@ export class RushGame implements OnDestroy {
   turnMs = 2600;
   deadline = 0;
   timer = 0;
+  pausedRemaining = 0;
 
   constructor() {
     effect(() => this.pauseIfInactive(this.active()));
@@ -95,11 +96,22 @@ export class RushGame implements OnDestroy {
   }
 
   pauseIfInactive(active: boolean): void {
-    if (!active) { this.stopTimer(); }
+    if (!active) { this.capturePause(); }
+  }
+
+  capturePause(): void {
+    this.pausedRemaining = Math.max(0, this.deadline - Date.now());
+    this.stopTimer();
   }
 
   resumeIfActive(active: boolean, started: boolean, finished: boolean): void {
-    if (active && started && !finished) { this.startTurn(); }
+    if (active && started && !finished) { this.resumeTurn(); }
+  }
+
+  resumeTurn(): void {
+    const remaining = this.pausedRemaining;
+    this.pausedRemaining = 0;
+    this.startTurn(remaining);
   }
 
   ngOnDestroy(): void {
@@ -146,12 +158,17 @@ export class RushGame implements OnDestroy {
     if (!this.state().finished) { this.startTurn(); }
   }
 
-  startTurn(): void {
+  startTurn(remaining = 0): void {
     this.stopTimer();
-    this.turnMs = Math.max(1800, 2600 - this.state().index * 100);
-    this.deadline = Date.now() + this.turnMs;
-    this.timeLeft.set(100);
+    const timeLeft = this.openTurn(remaining);
+    this.deadline = Date.now() + timeLeft;
+    this.timeLeft.set(Math.ceil((timeLeft / this.turnMs) * 100));
     this.timer = window.setInterval(() => this.tick(), 100);
+  }
+
+  openTurn(remaining: number): number {
+    this.turnMs = Math.max(1800, 2600 - this.state().index * 100);
+    return remaining > 0 ? remaining : this.turnMs;
   }
 
   stopTimer(): void {
