@@ -12,6 +12,7 @@ import {
   setCompleted,
   startGacha,
 } from './gacha-session';
+import { playGameTone } from '../shared/game-audio';
 
 type GachaPhase = 'idle' | 'pulling' | 'revealed';
 const SET_IDS = Object.keys(GACHA_SETS);
@@ -141,6 +142,7 @@ export class GachaGame implements OnInit, OnDestroy {
   }
 
   startPull(): void {
+    playGameTone('pull');
     this.phase.set('pulling');
     window.clearTimeout(this.timer);
     this.timer = window.setTimeout(() => this.reveal(), 720);
@@ -148,10 +150,12 @@ export class GachaGame implements OnInit, OnDestroy {
 
   reveal(): void {
     this.state.update((state) => pullGacha(state, Math.random(), Math.random()));
+    playGameTone('reward');
     this.phase.set('revealed');
   }
 
   buy(): void {
+    playGameTone('hit');
     this.state.update(buyGachaTicket);
   }
 

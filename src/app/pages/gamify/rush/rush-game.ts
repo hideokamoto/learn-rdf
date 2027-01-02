@@ -1,5 +1,6 @@
 import { Component, computed, effect, input, OnDestroy, signal } from '@angular/core';
 import { answerRush, RUSH_QUESTIONS, rushFever, rushPrompt, rushRank, RushTone, startRush, timeoutRush } from './rush-session';
+import { playGameTone } from '../shared/game-audio';
 
 const JUDGEMENT: Readonly<Record<RushTone, string>> = {
   none: 'READY',
@@ -119,6 +120,7 @@ export class RushGame implements OnDestroy {
   }
 
   start(): void {
+    playGameTone('start');
     this.started.set(true);
     this.restart();
   }
@@ -126,6 +128,7 @@ export class RushGame implements OnDestroy {
   answer(choice: string): void {
     const bonus = this.timeLeft() * 1.5;
     this.state.update((state) => answerRush(state, choice, bonus));
+    playGameTone(this.state().lastTone === 'ok' ? 'hit' : 'miss');
     this.advance();
   }
 
@@ -146,6 +149,7 @@ export class RushGame implements OnDestroy {
 
   expire(): void {
     this.state.update(timeoutRush);
+    playGameTone('miss');
     this.advance();
   }
 

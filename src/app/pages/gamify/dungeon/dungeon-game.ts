@@ -1,5 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { attackDungeon, chooseDungeonReward, DUNGEON_ENEMIES, dungeonEnemy, DungeonReward, startDungeon } from './dungeon-session';
+import { playGameTone } from '../shared/game-audio';
 
 interface RewardView {
   readonly id: DungeonReward;
@@ -63,7 +64,7 @@ const REWARDS: readonly RewardView[] = [
       } @else {
         <div class="battle">
           <section class="enemy-panel" aria-label="敵">
-            <div class="enemy-sprite" [class.boss]="enemyIndex() === 2">
+            <div class="enemy-sprite" [class.mid]="enemyIndex() === 1" [class.boss]="enemyIndex() === 2">
               <span class="core"></span>
             </div>
             <div class="enemy-data">
@@ -124,13 +125,16 @@ export class DungeonGame {
 
   attack(choice: string): void {
     this.state.update((state) => attackDungeon(state, choice));
+    playGameTone(this.state().lastTone === 'hit' ? 'hit' : 'miss');
   }
 
   choose(reward: DungeonReward): void {
+    playGameTone('reward');
     this.state.update((state) => chooseDungeonReward(state, reward));
   }
 
   restart(): void {
+    playGameTone('start');
     this.state.set(startDungeon());
   }
 }

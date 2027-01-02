@@ -10,12 +10,13 @@ interface ModeInfo {
   readonly key: GameMode;
   readonly label: string;
   readonly copy: string;
+  readonly mark: string;
 }
 
 const MODES: readonly ModeInfo[] = [
-  { key: 'rush', label: 'A ラッシュ', copy: '時間制限・ライフ・フィーバー' },
-  { key: 'collection', label: 'B ガチャ', copy: 'ランダム報酬・セット完成・XP循環' },
-  { key: 'dungeon', label: 'C バトル', copy: 'HP・スキルカード・報酬分岐' },
+  { key: 'rush', label: 'ラッシュ', copy: '叩いて繋げる反射', mark: 'A' },
+  { key: 'collection', label: 'ガチャ', copy: '引いて埋める収集', mark: 'B' },
+  { key: 'dungeon', label: 'バトル', copy: '選んで倒す冒険', mark: 'C' },
 ];
 
 @Component({
@@ -34,8 +35,9 @@ const MODES: readonly ModeInfo[] = [
     <ion-content>
       <div class="page">
         <header class="hero">
-          <p class="eyebrow">GAME PROTOTYPES</p>
-          <p>説明を読む画面ではなく、勝敗・報酬・リスクの中でRDF判断を繰り返す3案です。</p>
+          <p class="eyebrow">RDF ARCADE</p>
+          <h1>3秒で遊べるRDFゲーム実験</h1>
+          <p>説明は最小限。タップして、跳ねる数字と報酬を見る。</p>
         </header>
         <div class="mode-tabs" role="tablist" aria-label="プロトタイプ切り替え">
           @for (mode of modes; track mode.key) {
@@ -47,8 +49,11 @@ const MODES: readonly ModeInfo[] = [
               [attr.aria-selected]="current() === mode.key"
               (click)="select(mode.key)"
             >
-              <strong>{{ mode.label }}</strong>
-              <span>{{ mode.copy }}</span>
+              <span class="cart-mark">{{ mode.mark }}</span>
+              <span class="cart-copy">
+                <strong>{{ mode.label }}</strong>
+                <span>{{ mode.copy }}</span>
+              </span>
             </button>
           }
         </div>
