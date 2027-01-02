@@ -24,7 +24,12 @@ function gameAudioContext(): AudioContext | null {
 
 function audioContext(): AudioContext {
   context ??= new AudioContext();
+  resumeIfSuspended(context);
   return context;
+}
+
+function resumeIfSuspended(audio: AudioContext): void {
+  if (audio.state === 'suspended') { void audio.resume().catch(() => undefined); }
 }
 
 function playToneSequence(audio: AudioContext, frequencies: readonly number[]): void {
