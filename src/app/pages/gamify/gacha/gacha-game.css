@@ -1,0 +1,370 @@
+@layer components {
+  :host {
+    --gacha-pad: clamp(1rem, 2vw, 1.5rem);
+    --gacha-machine: clamp(10rem, 22vw, 15rem);
+    --gacha-glass: 72%;
+    --gacha-capsule: clamp(2.4rem, 5vw, 3.6rem);
+    --gacha-reveal: clamp(8rem, 18vw, 13rem);
+    --gacha-rarity: clamp(2.5rem, 7vw, 4.5rem);
+    --gacha-track: 0.14em;
+    --gacha-clear: transparent;
+    --gacha-pop: 1rem;
+    --gacha-copy: 24em;
+    --gacha-card: 22rem;
+  }
+
+  .gacha-game {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--gacha-pad);
+    border: var(--line) solid var(--ion-color-tertiary);
+    border-radius: var(--radius-l);
+    background:
+      radial-gradient(circle at 82% 8%, rgb(var(--ion-color-tertiary-rgb) / 0.22), var(--gacha-clear) 34%),
+      linear-gradient(150deg, var(--ion-card-background), var(--app-primary-soft));
+    box-shadow: var(--app-shadow);
+  }
+
+  .game-head,
+  .machine-layout,
+  .economy,
+  .sets {
+    position: relative;
+  }
+
+  .game-head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+  }
+
+  .kicker,
+  .wallet,
+  .rarity,
+  .bonus {
+    color: var(--app-muted);
+    font-family: var(--app-mono);
+    font-size: var(--text-xs);
+    font-weight: 900;
+    letter-spacing: var(--gacha-track);
+  }
+
+  h2 {
+    color: var(--ion-color-tertiary);
+    font-size: var(--text-xl);
+  }
+
+  .wallet {
+    display: flex;
+    gap: var(--space-3);
+    color: var(--ion-color-tertiary);
+    font-size: var(--text-s);
+  }
+
+  .machine-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: var(--space-4);
+    align-items: stretch;
+  }
+
+  .machine {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-l);
+    background: rgb(var(--ion-background-color-rgb) / 0.68);
+  }
+
+  .glass {
+    position: relative;
+    width: var(--gacha-machine);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: var(--line) solid var(--ion-color-tertiary);
+    border-radius: 50% 50% var(--radius-l) var(--radius-l);
+    background: radial-gradient(circle at 35% 25%, rgb(var(--ion-color-tertiary-rgb) / 0.24), rgb(var(--ion-color-primary-rgb) / 0.08));
+    box-shadow: inset 0 0 var(--space-5) rgb(var(--ion-color-primary-rgb) / 0.18);
+  }
+
+  .capsule {
+    position: absolute;
+    width: var(--gacha-capsule);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(180deg, var(--ion-color-tertiary) 50%, var(--ion-card-background) 50%);
+    box-shadow: var(--app-shadow);
+  }
+
+  .cap-a { inset: 18% auto auto 15%; rotate: -18deg; }
+  .cap-b { inset: 42% auto auto 58%; rotate: 24deg; }
+  .cap-c { inset: 58% auto auto 26%; rotate: 42deg; }
+  .cap-d { inset: 15% auto auto 60%; rotate: -38deg; }
+
+  .pulling .capsule {
+    animation: capsule-rattle 160ms infinite alternate;
+  }
+
+  .chute {
+    display: grid;
+    width: calc(var(--gacha-machine) * 0.58);
+    height: var(--tap);
+    place-items: center;
+    border-radius: var(--radius-m);
+    background: var(--app-primary-soft);
+  }
+
+  .drop {
+    width: var(--gacha-capsule);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(180deg, var(--app-verb) 50%, var(--ion-card-background) 50%);
+    opacity: 0;
+    transform: translateY(calc(var(--gacha-pop) * -2));
+  }
+
+  .pulling .drop {
+    animation: capsule-drop 700ms forwards;
+  }
+
+  .pity {
+    color: var(--app-verb);
+    font-family: var(--app-mono);
+    font-size: var(--text-xs);
+    font-weight: 900;
+    letter-spacing: var(--gacha-track);
+  }
+
+  .pull,
+  .buy {
+    border: var(--line) solid var(--ion-color-tertiary);
+    border-radius: var(--radius-pill);
+    background: var(--ion-color-tertiary);
+    color: var(--ion-color-tertiary-contrast);
+    cursor: pointer;
+    font-weight: 900;
+  }
+
+  .pull {
+    display: grid;
+    gap: var(--space-1);
+    min-width: calc(var(--gacha-machine) * 0.62);
+    min-height: var(--tap);
+  }
+
+  .pull strong {
+    font-family: var(--app-mono);
+    font-size: var(--text-xl);
+    letter-spacing: var(--gacha-track);
+  }
+
+  .pull:disabled,
+  .buy:disabled {
+    cursor: not-allowed;
+    filter: grayscale(1);
+    opacity: 0.45;
+  }
+
+  .reveal-zone {
+    display: grid;
+    min-height: var(--gacha-reveal);
+    place-items: center;
+    border: var(--line) dashed var(--ion-border-color);
+    border-radius: var(--radius-l);
+    background: rgb(var(--ion-background-color-rgb) / 0.52);
+  }
+
+  .first-pull {
+    display: grid;
+    gap: var(--space-2);
+    max-width: var(--gacha-copy);
+    padding: var(--space-4);
+    text-align: center;
+  }
+
+  .big {
+    color: var(--ion-color-tertiary);
+    font-family: var(--app-mono);
+    font-size: var(--text-xl);
+    font-weight: 900;
+  }
+
+  .reveal {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+    width: min(82%, var(--gacha-card));
+    padding: var(--space-5);
+    overflow: hidden;
+    border: var(--line) solid var(--ion-color-tertiary);
+    border-radius: var(--radius-l);
+    background: var(--ion-card-background);
+    box-shadow: 0 0 var(--space-5) rgb(var(--ion-color-tertiary-rgb) / 0.3);
+    animation: reveal-pop 420ms both;
+    text-align: center;
+  }
+
+  .reveal::before {
+    position: absolute;
+    inset: -35%;
+    background: conic-gradient(var(--gacha-clear), rgb(var(--ion-color-tertiary-rgb) / 0.24), var(--gacha-clear));
+    content: '';
+    animation: rarity-spin 1800ms linear infinite;
+  }
+
+  .reveal > * {
+    position: relative;
+  }
+
+  .reveal.rare {
+    border-color: var(--ion-color-secondary);
+  }
+
+  .reveal.sr {
+    border-color: var(--app-verb);
+    box-shadow: 0 0 var(--space-6) rgb(var(--ion-color-tertiary-rgb) / 0.42);
+  }
+
+  .rarity {
+    color: var(--app-verb);
+    font-size: var(--gacha-rarity);
+    line-height: 1;
+  }
+
+  .reveal h3 {
+    font-size: var(--text-xl);
+  }
+
+  .bonus {
+    color: var(--ion-color-success);
+  }
+
+  .economy {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-3);
+    align-items: center;
+    padding: var(--space-3);
+    border-radius: var(--radius-m);
+    background: var(--app-primary-soft);
+  }
+
+  .xp-meter {
+    display: grid;
+    gap: var(--space-1);
+    font-family: var(--app-mono);
+    font-weight: 900;
+  }
+
+  .xp-bar {
+    height: var(--space-2);
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: var(--ion-border-color);
+  }
+
+  .xp-bar span {
+    display: block;
+    height: 100%;
+    background: var(--ion-color-success);
+    transition: width 200ms;
+  }
+
+  .buy {
+    min-height: var(--tap);
+    padding: 0 var(--space-4);
+  }
+
+  .sets {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .set {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border: var(--line) solid var(--ion-border-color);
+    border-radius: var(--radius-m);
+    background: rgb(var(--ion-background-color-rgb) / 0.58);
+  }
+
+  .set.complete {
+    border-color: var(--ion-color-success);
+    box-shadow: 0 0 var(--space-3) rgb(var(--ion-color-success-rgb) / 0.28);
+  }
+
+  .set header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .set header span {
+    color: var(--app-muted);
+    font-family: var(--app-mono);
+    font-size: var(--text-xs);
+    font-weight: 900;
+  }
+
+  .slots {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .slot {
+    display: grid;
+    gap: var(--space-1);
+    min-height: var(--tap);
+    padding: var(--space-2);
+    border-radius: var(--radius-s);
+    background: var(--ion-border-color);
+    color: var(--app-muted);
+  }
+
+  .slot.owned {
+    background: var(--app-primary-soft);
+    color: var(--ion-color-primary);
+  }
+
+  .slot.owned.sr {
+    background: var(--app-verb-soft);
+    color: var(--app-verb);
+  }
+
+  .slot span {
+    font-family: var(--app-mono);
+    font-size: var(--text-xs);
+    font-weight: 900;
+  }
+
+  @keyframes capsule-rattle {
+    from { transform: translateX(calc(var(--space-1) * -1)); }
+    to { transform: translateX(var(--space-1)); }
+  }
+
+  @keyframes capsule-drop {
+    0% { opacity: 0; transform: translateY(calc(var(--gacha-pop) * -2)) scale(0.7); }
+    45% { opacity: 1; }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes reveal-pop {
+    from { opacity: 0; transform: scale(0.55) rotate(-8deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+  }
+
+  @keyframes rarity-spin {
+    to { transform: rotate(1turn); }
+  }
+
+  @media (width < 900px) {
+    .machine-layout,
+    .sets,
+    .economy {
+      grid-template-columns: 1fr;
+    }
+  }
+}

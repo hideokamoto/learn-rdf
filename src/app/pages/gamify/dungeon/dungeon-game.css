@@ -1,0 +1,366 @@
+@layer components {
+  :host {
+    --dungeon-pad: clamp(1rem, 2vw, 1.5rem);
+    --dungeon-sprite: clamp(4.5rem, 10vw, 7.5rem);
+    --dungeon-floor: 1rem;
+    --dungeon-score: clamp(2rem, 5vw, 3.4rem);
+    --dungeon-track: 0.14em;
+    --dungeon-shake: 0.45rem;
+    --dungeon-term: clamp(1.2rem, 3vw, 2rem);
+    --dungeon-clear: transparent;
+  }
+
+  .dungeon-game {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--dungeon-pad);
+    border: var(--line) solid var(--ion-color-danger);
+    border-radius: var(--radius-l);
+    background:
+      radial-gradient(circle at 78% 24%, rgb(var(--ion-color-danger-rgb) / 0.18), var(--dungeon-clear) 36%),
+      linear-gradient(160deg, var(--ion-card-background), var(--app-primary-soft));
+    box-shadow: var(--app-shadow);
+  }
+
+  .game-head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+  }
+
+  .kicker,
+  .score span,
+  .label,
+  .numbers,
+  .skill span {
+    color: var(--app-muted);
+    font-family: var(--app-mono);
+    font-size: var(--text-xs);
+    font-weight: 900;
+    letter-spacing: var(--dungeon-track);
+  }
+
+  h2 {
+    color: var(--ion-color-danger);
+    font-size: var(--text-xl);
+  }
+
+  .score {
+    display: grid;
+    justify-items: end;
+  }
+
+  .score strong {
+    color: var(--ion-color-danger);
+    font-family: var(--app-mono);
+    font-size: var(--dungeon-score);
+    line-height: 1;
+  }
+
+  .progress {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+  }
+
+  .floor {
+    height: var(--dungeon-floor);
+    border-radius: var(--radius-pill);
+    background: var(--ion-border-color);
+  }
+
+  .floor.done {
+    background: var(--ion-color-success);
+  }
+
+  .floor.current {
+    background: var(--ion-color-danger);
+    box-shadow: 0 0 var(--space-2) rgb(var(--ion-color-danger-rgb) / 0.55);
+  }
+
+  .battle {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .enemy-panel {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-3);
+    border-radius: var(--radius-l);
+    background: rgb(var(--ion-background-color-rgb) / 0.7);
+  }
+
+  .enemy-sprite {
+    display: grid;
+    width: var(--dungeon-sprite);
+    aspect-ratio: 1;
+    place-items: center;
+    border: var(--line) solid var(--ion-color-danger);
+    border-radius: 38% 62% 45% 55%;
+    background: radial-gradient(circle, var(--app-danger-soft), var(--ion-card-background));
+    box-shadow: inset 0 0 var(--space-4) rgb(var(--ion-color-danger-rgb) / 0.22);
+    animation: enemy-float 1600ms infinite alternate ease-in-out;
+  }
+
+  .enemy-sprite.boss {
+    border-color: var(--app-verb);
+    border-radius: var(--radius-m);
+  }
+
+  .core {
+    width: 42%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ion-color-danger);
+    box-shadow: 0 0 var(--space-4) rgb(var(--ion-color-danger-rgb) / 0.7);
+  }
+
+  .enemy-hit .enemy-sprite {
+    animation: enemy-hit-shake 240ms, enemy-float 1600ms infinite alternate ease-in-out;
+  }
+
+  .enemy-data {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .damage {
+    position: absolute;
+    inset: 0 auto auto 32%;
+    color: var(--app-verb);
+    font-family: var(--app-mono);
+    font-size: var(--text-xl);
+    font-weight: 900;
+    animation: damage-rise 520ms;
+  }
+
+  .damage.taken {
+    inset: 0 auto auto 70%;
+    color: var(--ion-color-danger);
+  }
+
+  .enemy-data .label {
+    color: var(--ion-color-danger);
+    font-size: var(--text-l);
+  }
+
+  .hp-bar {
+    height: var(--space-3);
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: var(--ion-border-color);
+  }
+
+  .hp-bar span {
+    display: block;
+    height: 100%;
+    transition: width 180ms;
+  }
+
+  .hp-bar.enemy span {
+    background: var(--ion-color-danger);
+  }
+
+  .hp-bar.player span {
+    background: var(--ion-color-success);
+  }
+
+  .command {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: var(--line) solid var(--ion-border-color);
+    border-radius: var(--radius-l);
+    background: var(--ion-card-background);
+  }
+
+  .cue,
+  .combat-log {
+    color: var(--app-muted);
+    text-align: center;
+  }
+
+  .triple {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .term,
+  .hole {
+    display: grid;
+    min-height: var(--tap);
+    place-items: center;
+    border-radius: var(--radius-m);
+    font-size: var(--dungeon-term);
+    font-weight: 900;
+  }
+
+  .term {
+    background: var(--app-noun-soft);
+    color: var(--ion-color-primary);
+  }
+
+  .term.object {
+    background: var(--app-name-soft);
+    color: var(--ion-color-tertiary);
+  }
+
+  .hole {
+    aspect-ratio: 1;
+    border: var(--line) dashed var(--app-verb);
+    color: var(--app-verb);
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+
+  .skill,
+  .reward,
+  .retry {
+    border: var(--line) solid var(--app-verb);
+    border-radius: var(--radius-m);
+    background: var(--app-verb-soft);
+    color: var(--app-verb);
+    cursor: pointer;
+    font-weight: 900;
+    transition: transform 120ms, box-shadow 120ms;
+  }
+
+  .skill {
+    display: grid;
+    gap: var(--space-2);
+    min-height: calc(var(--tap) * 1.6);
+    padding: var(--space-2);
+  }
+
+  .skill strong {
+    font-size: var(--text-l);
+  }
+
+  .skill:hover,
+  .reward:hover,
+  .retry:hover {
+    box-shadow: 0 0 var(--space-4) rgb(var(--ion-color-danger-rgb) / 0.24);
+    transform: translateY(calc(var(--dungeon-shake) * -1));
+  }
+
+  .player-panel {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3);
+    border-radius: var(--radius-m);
+    background: var(--app-success-soft);
+  }
+
+  .player-panel > div:first-child {
+    position: relative;
+    display: grid;
+    flex: 1;
+    gap: var(--space-1);
+  }
+
+  .stats {
+    display: flex;
+    gap: var(--space-3);
+    font-family: var(--app-mono);
+    font-size: var(--text-s);
+    font-weight: 900;
+  }
+
+  .player-hurt .player-panel {
+    animation: player-shake 260ms;
+  }
+
+  .combat-log {
+    min-height: var(--tap);
+    padding: var(--space-2);
+    border-radius: var(--radius-m);
+    background: rgb(var(--ion-background-color-rgb) / 0.6);
+  }
+
+  .combat-log.good {
+    color: var(--ion-color-success);
+  }
+
+  .reward-screen,
+  .ending {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: center;
+    padding: var(--space-6) var(--space-4);
+    text-align: center;
+  }
+
+  .big {
+    color: var(--ion-color-danger);
+    font-family: var(--app-mono);
+    font-size: var(--text-2xl);
+    font-weight: 900;
+  }
+
+  .rewards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .reward {
+    display: grid;
+    gap: var(--space-2);
+    min-height: calc(var(--tap) * 2);
+    padding: var(--space-4);
+  }
+
+  .retry {
+    min-height: var(--tap);
+    padding: 0 var(--space-6);
+  }
+
+  @keyframes damage-rise {
+    from { opacity: 0; transform: translateY(var(--space-2)) scale(0.8); }
+    35% { opacity: 1; }
+    to { opacity: 1; transform: translateY(calc(var(--space-5) * -1)) scale(1.1); }
+  }
+
+  @keyframes enemy-float {
+    from { transform: translateY(0) rotate(-2deg); }
+    to { transform: translateY(calc(var(--dungeon-shake) * -1)) rotate(2deg); }
+  }
+
+  @keyframes enemy-hit-shake {
+    0%, 100% { translate: 0 0; }
+    35% { translate: var(--dungeon-shake) 0; }
+    70% { translate: calc(var(--dungeon-shake) * -1) 0; }
+  }
+
+  @keyframes player-shake {
+    0%, 100% { transform: translateX(0); }
+    40% { transform: translateX(calc(var(--dungeon-shake) * -1)); }
+    75% { transform: translateX(var(--dungeon-shake)); }
+  }
+
+  @media (width < 760px) {
+    .enemy-panel,
+    .triple,
+    .skills,
+    .rewards {
+      grid-template-columns: 1fr;
+    }
+
+    .enemy-panel {
+      justify-items: center;
+    }
+  }
+}

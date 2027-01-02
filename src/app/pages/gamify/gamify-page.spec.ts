@@ -16,7 +16,7 @@ it('タブを切り替えても3つのゲームはDOMに残る', () => {
   const fixture = render();
   fixture.componentInstance.select('dungeon');
   fixture.detectChanges();
-  expect(['app-rush-game', 'app-collection-game', 'app-dungeon-game'].every((selector) => fixture.nativeElement.querySelector(selector))).toBe(true);
+  expect(['app-rush-game', 'app-gacha-game', 'app-dungeon-game'].every((selector) => fixture.nativeElement.querySelector(selector))).toBe(true);
 });
 
 it('選んでいないゲームはhiddenで隠す', () => {
@@ -32,6 +32,16 @@ it('選んでいないゲームを隠すCSSが注入される', () => {
   expect(css).toContain('[data-game-panel][hidden]');
 });
 
-it('ダンジョンの地図には宝箱までの必須ルートが5本描かれる', () => {
-  expect(render().nativeElement.querySelectorAll('.edge')).toHaveLength(5);
+it('ダンジョンは最初の敵に3枚のスキルカードを出す', () => {
+  expect(render().nativeElement.querySelectorAll('.skill')).toHaveLength(3);
+});
+
+it('ガチャは引くためのマシンを最初から表示する', () => {
+  expect(render().nativeElement.querySelector('.pull')).not.toBeNull();
+});
+
+it('ラッシュはSTART前に時間を消費しない開始画面を出す', () => {
+  const fixture = render();
+  expect(fixture.nativeElement.querySelector('.start-screen')).not.toBeNull();
+  expect(fixture.nativeElement.querySelector('.timer')).toBeNull();
 });

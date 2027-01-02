@@ -30,15 +30,15 @@
 
   .page {
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-3);
     width: min(100% - var(--space-4) * 2, var(--page-width));
     margin: 0 auto;
-    padding: var(--space-5) 0 var(--space-6);
+    padding: var(--space-3) 0 var(--space-5);
   }
 
   .hero {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-1);
     max-width: var(--measure);
   }
 

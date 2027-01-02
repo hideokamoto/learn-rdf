@@ -36,7 +36,7 @@ import { StageCard } from './stage-card';
             <div>
               <p class="lab-kicker">実験中</p>
               <h2>遊んで学ぶ3つのプロトタイプ</h2>
-              <p>コンボ、コレクション、探索。勉強よりゲームの性質を強めた方向性を試せます。</p>
+              <p>反射アクション、ガチャ収集、カードバトル。勉強よりゲームの性質を強めた方向性を試せます。</p>
             </div>
             <ion-button (click)="openLab()">遊んでみる →</ion-button>
           </div>

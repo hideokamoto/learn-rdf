@@ -1,0 +1,301 @@
+@layer components {
+  :host {
+    --rush-pad: clamp(1rem, 2vw, 1.5rem);
+    --rush-score: clamp(2rem, 5vw, 3.6rem);
+    --rush-term: clamp(1.4rem, 4vw, 2.8rem);
+    --rush-gate: clamp(4.5rem, 12vw, 8rem);
+    --rush-timer: 0.55rem;
+    --rush-life: 1rem;
+    --rush-rank: clamp(5rem, 18vw, 10rem);
+    --rush-hit-shift: 0.35rem;
+    --rush-track: 0.14em;
+    --rush-clear: transparent;
+  }
+
+  .rush-game {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+    overflow: hidden;
+    padding: var(--rush-pad);
+    border: var(--line) solid var(--ion-color-primary);
+    border-radius: var(--radius-l);
+    background:
+      radial-gradient(circle at 15% 0%, rgb(var(--ion-color-tertiary-rgb) / 0.22), var(--rush-clear) 32%),
+      linear-gradient(135deg, var(--app-primary-soft), var(--ion-card-background) 58%);
+    box-shadow: var(--app-shadow);
+  }
+
+  .rush-game::before {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(90deg, rgb(var(--ion-color-primary-rgb) / 0.08) var(--line), var(--rush-clear) var(--line));
+    background-size: var(--space-5) var(--space-5);
+    content: '';
+    pointer-events: none;
+  }
+
+  .game-head,
+  .hud,
+  .arena,
+  .result,
+  .start-screen {
+    position: relative;
+  }
+
+  .game-head {
+    display: flex;
+    gap: var(--space-4);
+    align-items: start;
+    justify-content: space-between;
+  }
+
+  .kicker,
+  .score span,
+  .combo span {
+    color: var(--app-muted);
+    font-family: var(--app-mono);
+    font-size: var(--text-xs);
+    font-weight: 900;
+    letter-spacing: var(--rush-track);
+  }
+
+  h2 {
+    color: var(--ion-color-primary);
+    font-size: var(--text-xl);
+  }
+
+  .score {
+    display: grid;
+    justify-items: end;
+  }
+
+  .score strong {
+    color: var(--ion-color-primary);
+    font-family: var(--app-mono);
+    font-size: var(--rush-score);
+    line-height: 1;
+    text-shadow: 0 0 var(--space-3) rgb(var(--ion-color-primary-rgb) / 0.35);
+  }
+
+  .hud {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-3);
+    border: var(--line) solid var(--ion-border-color);
+    border-radius: var(--radius-pill);
+    background: var(--ion-card-background);
+  }
+
+  .lives {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .life {
+    width: var(--rush-life);
+    height: var(--rush-life);
+    border-radius: 50%;
+    background: var(--ion-color-danger);
+    box-shadow: 0 0 var(--space-2) rgb(var(--ion-color-danger-rgb) / 0.7);
+  }
+
+  .life.empty {
+    background: var(--ion-border-color);
+    box-shadow: none;
+    opacity: 0.45;
+  }
+
+  .combo {
+    display: flex;
+    gap: var(--space-2);
+    align-items: baseline;
+  }
+
+  .combo strong {
+    color: var(--app-verb);
+    font-family: var(--app-mono);
+    font-size: var(--text-xl);
+  }
+
+  .progress {
+    color: var(--app-muted);
+    font-family: var(--app-mono);
+    font-weight: 900;
+  }
+
+  .arena {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border-radius: var(--radius-l);
+    background: rgb(var(--ion-background-color-rgb) / 0.72);
+  }
+
+  .timer {
+    height: var(--rush-timer);
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: var(--ion-border-color);
+  }
+
+  .timer span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--ion-color-success), var(--ion-color-tertiary));
+    transition: width 90ms linear;
+  }
+
+  .cue,
+  .lesson {
+    color: var(--app-muted);
+    text-align: center;
+  }
+
+  .triple {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .term,
+  .hole {
+    display: grid;
+    min-height: var(--tap);
+    place-items: center;
+    border-radius: var(--radius-m);
+    font-size: var(--rush-term);
+    font-weight: 900;
+  }
+
+  .term.noun {
+    background: var(--app-noun-soft);
+    color: var(--ion-color-primary);
+  }
+
+  .term.object {
+    background: var(--app-name-soft);
+    color: var(--ion-color-tertiary);
+  }
+
+  .hole {
+    aspect-ratio: 1;
+    border: var(--line) dashed var(--app-verb);
+    color: var(--app-verb);
+    animation: hole-pulse 650ms infinite alternate;
+  }
+
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+
+  .gate,
+  .retry {
+    min-height: var(--rush-gate);
+    border: var(--line) solid var(--app-verb);
+    border-radius: var(--radius-m);
+    background: var(--app-verb-soft);
+    color: var(--app-verb);
+    cursor: pointer;
+    font-size: var(--text-xl);
+    font-weight: 900;
+    transition: transform 120ms, box-shadow 120ms;
+  }
+
+  .gate:hover,
+  .retry:hover {
+    box-shadow: 0 0 var(--space-4) rgb(var(--ion-color-tertiary-rgb) / 0.28);
+    transform: translateY(calc(var(--rush-hit-shift) * -1));
+  }
+
+  .gate:active,
+  .retry:active {
+    transform: scale(0.96);
+  }
+
+  .judge {
+    min-height: var(--tap);
+    color: var(--ion-color-danger);
+    font-family: var(--app-mono);
+    font-size: var(--text-xl);
+    font-weight: 900;
+    text-align: center;
+  }
+
+  .judge.hot {
+    color: var(--ion-color-success);
+  }
+
+  .hit .arena {
+    animation: hit-flash 280ms;
+  }
+
+  .miss .arena {
+    animation: miss-shake 280ms;
+  }
+
+  .fever {
+    border-color: var(--app-verb);
+  }
+
+  .fever .hole {
+    animation-duration: 260ms;
+  }
+
+  .result,
+  .start-screen {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: center;
+    padding: var(--space-6) var(--space-4);
+    text-align: center;
+  }
+
+  .rank {
+    color: var(--app-verb);
+    font-family: var(--app-mono);
+    font-size: var(--rush-rank);
+    font-weight: 900;
+    line-height: 1;
+    text-shadow: 0 0 var(--space-5) rgb(var(--ion-color-tertiary-rgb) / 0.4);
+  }
+
+  .retry {
+    min-height: var(--tap);
+    padding: 0 var(--space-6);
+  }
+
+  @keyframes hole-pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+  }
+
+  @keyframes hit-flash {
+    0% { filter: brightness(1); }
+    45% { filter: brightness(1.35); }
+    100% { filter: brightness(1); }
+  }
+
+  @keyframes miss-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(calc(var(--rush-hit-shift) * -1)); }
+    75% { transform: translateX(var(--rush-hit-shift)); }
+  }
+
+  @media (width < 700px) {
+    .choices,
+    .triple {
+      grid-template-columns: 1fr;
+    }
+
+    .hole {
+      aspect-ratio: auto;
+    }
+  }
+}

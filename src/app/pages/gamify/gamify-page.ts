@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { IonButton, IonContent, IonHeader, IonToolbar, NavController } from '@ionic/angular';
-import { CollectionGame } from './collection-game';
-import { DungeonGame } from './dungeon-game';
-import { RushGame } from './rush-game';
+import { DungeonGame } from './dungeon/dungeon-game';
+import { GachaGame } from './gacha/gacha-game';
+import { RushGame } from './rush/rush-game';
 
 type GameMode = 'rush' | 'collection' | 'dungeon';
 
@@ -13,14 +13,14 @@ interface ModeInfo {
 }
 
 const MODES: readonly ModeInfo[] = [
-  { key: 'rush', label: 'A ラッシュ', copy: '反射・コンボ・短い達成感' },
-  { key: 'collection', label: 'B コレクション', copy: '報酬・図鑑・集めたくなる' },
-  { key: 'dungeon', label: 'C ダンジョン', copy: '探索・制約・自分で発見' },
+  { key: 'rush', label: 'A ラッシュ', copy: '時間制限・ライフ・フィーバー' },
+  { key: 'collection', label: 'B ガチャ', copy: 'ランダム報酬・セット完成・XP循環' },
+  { key: 'dungeon', label: 'C バトル', copy: 'HP・スキルカード・報酬分岐' },
 ];
 
 @Component({
   selector: 'app-gamify-page',
-  imports: [IonHeader, IonToolbar, IonContent, IonButton, RushGame, CollectionGame, DungeonGame],
+  imports: [IonHeader, IonToolbar, IonContent, IonButton, RushGame, GachaGame, DungeonGame],
   styleUrl: './gamify-page.css',
   template: `
     <ion-header>
@@ -35,10 +35,7 @@ const MODES: readonly ModeInfo[] = [
       <div class="page">
         <header class="hero">
           <p class="eyebrow">GAME PROTOTYPES</p>
-          <h1>遊んでいたら、RDFの考え方が手に入る</h1>
-          <p>
-            学習画面に説明を足すのではなく、遊びの中で同じ判断を繰り返させる3案です。それぞれ別のドーパミン回路を試します。
-          </p>
+          <p>説明を読む画面ではなく、勝敗・報酬・リスクの中でRDF判断を繰り返す3案です。</p>
         </header>
         <div class="mode-tabs" role="tablist" aria-label="プロトタイプ切り替え">
           @for (mode of modes; track mode.key) {
@@ -56,10 +53,10 @@ const MODES: readonly ModeInfo[] = [
           }
         </div>
         <div data-game-panel="rush" [hidden]="current() !== 'rush'">
-          <app-rush-game />
+          <app-rush-game [active]="current() === 'rush'" />
         </div>
         <div data-game-panel="collection" [hidden]="current() !== 'collection'">
-          <app-collection-game />
+          <app-gacha-game />
         </div>
         <div data-game-panel="dungeon" [hidden]="current() !== 'dungeon'">
           <app-dungeon-game />
