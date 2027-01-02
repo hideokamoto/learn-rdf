@@ -20,6 +20,10 @@ export const routes: Routes = [
     path: 'stage2',
     loadComponent: () => import('./pages/stage2/stage2-page').then((m) => m.Stage2Page),
   },
+  {
+    path: 'gamify',
+    loadComponent: () => import('./pages/gamify/gamify-page').then((m) => m.GamifyPage),
+  },
   { path: 'stage3', data: { stage: 's3' }, loadComponent: lessonPage },
   { path: 'stage4', data: { stage: 's4' }, loadComponent: lessonPage },
   { path: '**', redirectTo: '' },

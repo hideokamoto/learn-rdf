@@ -1,4 +1,8 @@
 @layer components {
+  :host {
+    --track: 0.12em;
+  }
+
   .page {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -62,5 +66,35 @@
 
   app-reset-button {
     justify-self: center;
+  }
+
+  .lab {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: var(--line) solid var(--ion-color-primary);
+    border-radius: var(--radius-l);
+    background: var(--app-primary-soft);
+  }
+
+  .lab-kicker {
+    color: var(--ion-color-primary);
+    font-family: var(--app-mono);
+    font-size: var(--text-xs);
+    font-weight: 900;
+    letter-spacing: var(--track);
+  }
+
+  .lab h2 {
+    color: var(--ion-color-primary);
+    font-size: var(--text-xl);
+  }
+
+  .lab p:not(.lab-kicker) {
+    font-size: var(--text-s);
+  }
+
+  .lab ion-button {
+    justify-self: start;
   }
 }
