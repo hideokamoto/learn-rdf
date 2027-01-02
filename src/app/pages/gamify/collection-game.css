@@ -1,0 +1,208 @@
+@layer components {
+  :host {
+    --panel-min: 18rem;
+    --fact-height: 2lh;
+    --orb: 4rem;
+    --mini-col: 7rem;
+    --mini-height: 5.5rem;
+    --drop: 12px;
+
+    display: block;
+  }
+
+  .game-head,
+  .wallet,
+  .layout,
+  .choices,
+  .book-head,
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    align-items: center;
+  }
+
+  .game-head,
+  .book-head {
+    justify-content: space-between;
+  }
+
+  .kicker,
+  .cue,
+  .fact,
+  .duplicate {
+    color: var(--app-muted);
+    font-size: var(--text-s);
+    font-weight: 700;
+  }
+
+  h2,
+  h3 {
+    color: var(--ion-color-primary);
+    font-size: var(--text-xl);
+  }
+
+  .wallet span {
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--app-primary-soft);
+    color: var(--ion-color-primary);
+    font-family: var(--app-mono);
+    font-size: var(--text-s);
+    font-weight: 900;
+  }
+
+  .layout {
+    align-items: stretch;
+  }
+
+  .quiz,
+  .pack {
+    flex: 1 1 var(--panel-min);
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding: var(--space-4);
+    border: var(--line) solid var(--ion-border-color);
+    border-radius: var(--radius-l);
+    background: var(--app-inset);
+  }
+
+  .choices {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .choices ion-button {
+    width: 100%;
+  }
+
+  .pick-ok {
+    animation: collect-pop 300ms ease-out;
+  }
+
+  .fact {
+    min-height: var(--fact-height);
+    opacity: 0;
+    transition: opacity 160ms ease-out;
+  }
+
+  .fact.show {
+    opacity: 1;
+  }
+
+  .machine {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: center;
+    padding: var(--space-4);
+    border-radius: var(--radius-l);
+    background: var(--ion-color-primary);
+    color: var(--ion-color-primary-contrast);
+    text-align: center;
+  }
+
+  .machine.ready {
+    animation: pack-charge 900ms ease-in-out infinite alternate;
+  }
+
+  .orb {
+    width: var(--orb);
+    aspect-ratio: 1;
+    border: calc(var(--line) * 2) solid var(--ion-color-primary-contrast);
+    border-radius: 50%;
+    background: var(--app-name-soft);
+    box-shadow: inset 0 0 0 var(--space-2) var(--ion-color-primary);
+  }
+
+  .reveal {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: calc(var(--line) * 2) solid var(--ion-color-tertiary);
+    border-radius: var(--radius-l);
+    background: var(--app-name-soft);
+    animation: card-in 500ms ease-out;
+  }
+
+  .reveal.sr {
+    border-color: var(--ion-color-success);
+    background: var(--app-success-soft);
+  }
+
+  .rarity {
+    width: fit-content;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-s);
+    background: var(--ion-color-tertiary);
+    color: var(--ion-color-tertiary-contrast);
+    font-family: var(--app-mono);
+    font-weight: 900;
+  }
+
+  .sr .rarity {
+    background: var(--ion-color-success);
+    color: var(--ion-color-success-contrast);
+  }
+
+  .book {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--mini-col), 1fr));
+  }
+
+  .mini {
+    display: grid;
+    gap: var(--space-1);
+    min-height: var(--mini-height);
+    padding: var(--space-2);
+    border: var(--line) dashed var(--ion-border-color);
+    border-radius: var(--radius-m);
+    color: var(--app-muted);
+    text-align: center;
+  }
+
+  .mini span {
+    font-family: var(--app-mono);
+    font-size: var(--text-xs);
+  }
+
+  .mini.owned {
+    border-style: solid;
+    border-color: var(--ion-color-primary);
+    background: var(--app-primary-soft);
+    color: var(--ion-color-primary);
+  }
+
+  @keyframes pack-charge {
+    from {
+      filter: brightness(1);
+    }
+
+    to {
+      filter: brightness(1.15);
+    }
+  }
+
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--drop)) rotate(-2deg);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes collect-pop {
+    50% {
+      scale: 1.03;
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { IonContent } from '@ionic/angular';
+import { IonButton, IonContent, NavController } from '@ionic/angular';
 import { Progress } from '../../core/progress/progress';
 import { STAGES } from '../../core/stages';
 import { StageHeader } from '../../shared/frame/stage-header';
@@ -8,7 +8,7 @@ import { StageCard } from './stage-card';
 
 @Component({
   selector: 'app-home',
-  imports: [IonContent, StageHeader, StageCard, ResetButton],
+  imports: [IonContent, IonButton, StageHeader, StageCard, ResetButton],
   styleUrl: './home.css',
   template: `
     <app-stage-header current="home" />
@@ -32,6 +32,14 @@ import { StageCard } from './stage-card';
               このブラウザでは保存が使えないため、進み具合はページを開いている間だけ残ります。
             }
           </p>
+          <div class="lab">
+            <div>
+              <p class="lab-kicker">実験中</p>
+              <h2>遊んで学ぶ3つのプロトタイプ</h2>
+              <p>コンボ、コレクション、探索。勉強よりゲームの性質を強めた方向性を試せます。</p>
+            </div>
+            <ion-button (click)="openLab()">遊んでみる →</ion-button>
+          </div>
           @if (progress.hasStarted()) {
             <app-reset-button />
           }
@@ -47,6 +55,7 @@ import { StageCard } from './stage-card';
 })
 export class Home {
   readonly progress = inject(Progress);
+  readonly nav = inject(NavController);
   readonly stages = STAGES;
   readonly flow = [
     'チュートリアル',
@@ -55,4 +64,8 @@ export class Home {
     'ステージ3 欠けを扱う',
     'ステージ4 ルールを足す',
   ];
+
+  openLab(): void {
+    void this.nav.navigateRoot('/gamify', { animated: false });
+  }
 }
